@@ -1,6 +1,6 @@
 # ClaimLens — Laporan Verifikasi Otomatis (Tahap 5)
 
-- **Waktu Verifikasi:** `2027-01-01T20:38:33`
+- **Waktu Verifikasi:** `2027-01-01T20:45:28`
 - **Status Keseluruhan:** **`PASS`** (`PASS=45`, `WARN=1`, `FAIL=0`)
 - **Storage Aktual:** Raw `117.9353 MiB` → Silver `30.8487 MiB` (`73.84%` hemat) → Gold `3.0422 MiB`
 
@@ -39,7 +39,7 @@
 | **PASS** | PowerBI | ClaimLens_Dashboard.pbix | Exists (1,545,168 bytes) |
 | **PASS** | PowerBI | ClaimLens_Theme.json | Valid JSON (2,168 bytes) |
 | **PASS** | PowerBI | ClaimLens_Dashboard.pbip | Exists (191 bytes) |
-| **PASS** | PowerBI | Timestamp sync (.pbix vs .pbip) | .pbix (2027-01-01 20:38:05) >= .pbip (2027-01-01 20:37:53) |
+| **PASS** | PowerBI | Timestamp sync (.pbix vs .pbip) | .pbix (2027-01-01 20:43:57) >= .pbip (2027-01-01 20:37:53) |
 | **PASS** | Screenshots | pbi_power_query.png | Valid PNG (1919x1079 px, 226,517 B) |
 | **WARN** | Screenshots | pbi_model_view.png | Valid PNG (1778x164 px, 61,039 B) — wide crop with height < 500 px |
 | **PASS** | Screenshots | pbi_page1_overview.png | Valid PNG (1919x1079 px, 192,882 B) |
