@@ -29,7 +29,6 @@ ref table fact_veracity_summary
 ref table dim_dataset_split
 ref table dim_claim_type
 ref table dim_state
-ref table Table
 ref table _Measures
 
 ref cultureInfo en-US

@@ -21,7 +21,6 @@ import json
 import math
 import re
 import struct
-import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any
@@ -34,7 +33,7 @@ RAW_DIR = PROJECT_ROOT / "data" / "raw"
 SILVER_DIR = PROJECT_ROOT / "data" / "silver"
 GOLD_DIR = PROJECT_ROOT / "data" / "gold_powerbi"
 DASHBOARD_DIR = PROJECT_ROOT / "dashboard"
-PBIP_DIR = DASHBOARD_DIR / "pbip_test"
+PBIP_DIR = DASHBOARD_DIR / "pbip"
 REPORT_DIR = PBIP_DIR / "ClaimLens_Dashboard.Report"
 MODEL_DIR = PBIP_DIR / "ClaimLens_Dashboard.SemanticModel"
 PLOTS_DIR = PROJECT_ROOT / "outputs" / "plots"
@@ -575,9 +574,9 @@ def main() -> int:
         if (MODEL_DIR / "definition" / "tables" / "Table.tmdl").is_file():
             record("Hygiene", "Unused Table.tmdl present", "WARN", "Empty leftover calculated table exists in SemanticModel (left untouched for user decision)")
         if (PBIP_DIR / "_backup_report_initial").is_dir():
-            record("Hygiene", "_backup_report_initial/ present", "WARN", "Initial PBIR backup folder still exists in dashboard/pbip_test/ (gitignored, left untouched for user decision)")
+            record("Hygiene", "_backup_report_initial/ present", "WARN", "Initial PBIR backup folder still exists in dashboard/pbip/ (gitignored, left untouched for user decision)")
     else:
-        record("PBIP_Sync", "PBIP directory check", "WARN", "dashboard/pbip_test/ incomplete or absent; skipped PBIP sync checks")
+        record("PBIP_Sync", "PBIP directory check", "WARN", "dashboard/pbip/ incomplete or absent; skipped PBIP sync checks")
 
     # ------------------------------------------------------------------
     # 7. ETHICS & TERMINOLOGY AUDIT (M14)

@@ -68,19 +68,20 @@ def main() -> int:
         print(f"JAVA_HOME          : {java_home or '<NOT SET>'}")
         print(f"HADOOP_HOME        : {hadoop_home or '<NOT SET>'}")
 
-        winutils_path = Path(r"C:\hadoop\bin\winutils.exe")
-        hadoop_dll_path = Path(r"C:\hadoop\bin\hadoop.dll")
+        hadoop_bin = Path(hadoop_home or r"C:\hadoop") / "bin"
+        winutils_path = hadoop_bin / "winutils.exe"
+        hadoop_dll_path = hadoop_bin / "hadoop.dll"
         print(f"winutils.exe exists: {winutils_path.is_file()} ({winutils_path})")
         print(f"hadoop.dll exists  : {hadoop_dll_path.is_file()} ({hadoop_dll_path})")
 
         if not java_home:
             failures.append("JAVA_HOME is not set.")
         if not hadoop_home:
-            failures.append("HADOOP_HOME is not set.")
+            failures.append("HADOOP_HOME is not set (falling back to default C:\\hadoop for probe).")
         if not winutils_path.is_file():
-            failures.append(f"Missing {winutils_path}")
+            failures.append(f"Missing {winutils_path} — set HADOOP_HOME to your Hadoop directory containing bin\\winutils.exe.")
         if not hadoop_dll_path.is_file():
-            failures.append(f"Missing {hadoop_dll_path}")
+            failures.append(f"Missing {hadoop_dll_path} — set HADOOP_HOME to your Hadoop directory containing bin\\hadoop.dll.")
 
         import numpy
         import pyarrow

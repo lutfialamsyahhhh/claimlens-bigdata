@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
-  "name": "3c2936efa4f6af34194f",
+  "name": "dc64e7b7da738f64e3da",
   "position": {
-    "x": 961,
+    "x": 331,
     "y": 68,
-    "z": 230,
+    "z": 210,
     "height": 48,
     "width": 303,
-    "tabOrder": 230
+    "tabOrder": 210
   },
   "visual": {
     "visualType": "slicer",
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fact_provider_scores"
+                      "Entity": "dim_provider"
                     }
                   },
-                  "Property": "audit_priority_tier"
+                  "Property": "volume_bin"
                 }
               },
-              "queryRef": "fact_provider_scores.audit_priority_tier",
-              "nativeQueryRef": "audit_priority_tier",
+              "queryRef": "dim_provider.volume_bin",
+              "nativeQueryRef": "volume_bin",
               "active": true
             }
           ]
@@ -61,7 +61,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Priority Tier'"
+                  "Value": "'Volume Bin'"
                 }
               }
             },
@@ -83,6 +83,53 @@
                 "Literal": {
                   "Value": "8.5D"
                 }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "filter": {
+              "filter": {
+                "Version": 2,
+                "From": [
+                  {
+                    "Name": "d",
+                    "Entity": "dim_provider",
+                    "Type": 0
+                  }
+                ],
+                "Where": [
+                  {
+                    "Condition": {
+                      "In": {
+                        "Expressions": [
+                          {
+                            "Column": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Source": "d"
+                                }
+                              },
+                              "Property": "volume_bin"
+                            }
+                          }
+                        ],
+                        "Values": [
+                          [
+                            {
+                              "Literal": {
+                                "Value": "'51-200'"
+                              }
+                            }
+                          ]
+                        ]
+                      }
+                    }
+                  }
+                ]
               }
             }
           }

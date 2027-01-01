@@ -4,7 +4,7 @@
     {
       "ordinal": 0,
       "scrollPosition": {
-        "x": 134.96959646213378,
+        "x": 136.0597014925373,
         "y": 0
       },
       "nodes": [
@@ -189,19 +189,6 @@
         },
         {
           "location": {
-            "x": 3976,
-            "y": 50
-          },
-          "nodeIndex": "Table",
-          "nodeLineageTag": "55bf6ba9-a0db-415c-9419-470881999495",
-          "size": {
-            "height": 200,
-            "width": 234
-          },
-          "zIndex": 13
-        },
-        {
-          "location": {
             "x": 4260,
             "y": 98
           },
@@ -215,7 +202,7 @@
         }
       ],
       "name": "All tables",
-      "zoomValue": 41.490825688073393,
+      "zoomValue": 38.953488372093027,
       "pinKeyFieldsToTop": false,
       "showExtraHeaderInfo": false,
       "hideKeyFieldsWhenCollapsed": false,

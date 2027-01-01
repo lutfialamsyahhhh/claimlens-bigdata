@@ -1,13 +1,13 @@
 {
   "project": "ClaimLens",
   "stage": "Stage 5 - Automated Verification",
-  "timestamp": "2027-01-01T19:57:34",
+  "timestamp": "2027-01-01T20:38:33",
   "project_root": "D:\\My Coding\\tubes\\claimlens-bigdata",
   "overall_status": "PASS",
   "summary": {
-    "total_checks": 48,
+    "total_checks": 46,
     "pass": 45,
-    "warn": 3,
+    "warn": 1,
     "fail": 0
   },
   "storage_snapshot": {
@@ -50,9 +50,9 @@
     },
     {
       "section": "Bronze",
-      "check": "SHA-256 baseline captured",
+      "check": "SHA-256 baseline integrity",
       "status": "PASS",
-      "detail": "Recorded 8 SHA-256 baselines in verification_report.json (first run)"
+      "detail": "All 8 raw CSV hashes match previous verification baseline"
     },
     {
       "section": "Silver",
@@ -214,7 +214,7 @@
       "section": "PowerBI",
       "check": "ClaimLens_Dashboard.pbix",
       "status": "PASS",
-      "detail": "Exists (1,551,265 bytes)"
+      "detail": "Exists (1,545,168 bytes)"
     },
     {
       "section": "PowerBI",
@@ -232,7 +232,7 @@
       "section": "PowerBI",
       "check": "Timestamp sync (.pbix vs .pbip)",
       "status": "PASS",
-      "detail": ".pbix (2027-01-01 19:53:52) >= .pbip (2027-01-01 19:39:55)"
+      "detail": ".pbix (2027-01-01 20:38:05) >= .pbip (2027-01-01 20:37:53)"
     },
     {
       "section": "Screenshots",
@@ -244,7 +244,7 @@
       "section": "Screenshots",
       "check": "pbi_model_view.png",
       "status": "WARN",
-      "detail": "Valid PNG (1915x402 px, 90,137 B) — wide crop with height < 500 px"
+      "detail": "Valid PNG (1778x164 px, 61,039 B) — wide crop with height < 500 px"
     },
     {
       "section": "Screenshots",
@@ -299,18 +299,6 @@
       "check": "4 sortByColumn bindings",
       "status": "PASS",
       "detail": "volume_bin->volume_bin_sort(PQ), service_type->service_type_sort(PQ), audit_priority_tier->tier_sort(PQ), group_value->group_value_sort(PQ)"
-    },
-    {
-      "section": "Hygiene",
-      "check": "Unused Table.tmdl present",
-      "status": "WARN",
-      "detail": "Empty leftover calculated table exists in SemanticModel (left untouched for user decision)"
-    },
-    {
-      "section": "Hygiene",
-      "check": "_backup_report_initial/ present",
-      "status": "WARN",
-      "detail": "Initial PBIR backup folder still exists in dashboard/pbip_test/ (gitignored, left untouched for user decision)"
     },
     {
       "section": "Ethics_M14",

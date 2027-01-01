@@ -1,37 +1,35 @@
-# Python virtual environments
+# === Python ===
 .venv/
 venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.env
 
-# Raw and intermediate datasets (keep data/gold_powerbi/*.csv tracked)
-data/raw/
-data/silver/
-
-# Spark artifacts, temp directories, model binaries, and pipeline logs
+# === Spark / Hadoop ===
 outputs/models/
-outputs/logs/
 outputs/_tmp_*/
 outputs/_spark_tmp/
 spark-warehouse/
 metastore_db/
 derby.log
-
-# Local Power BI Project backup folder
-dashboard/pbip_test/_backup_report_initial/
-
-# Large binary/log files
 *.parquet
 *.crc
+
+# === Data & Local Artifacts (keep data/gold_powerbi/*.csv tracked) ===
+data/raw/
+data/silver/
+
+# === Power BI Local Cache & Backups ===
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+dashboard/pbip/_backup_report_initial/
+
+# === Logs & OS / Office Temp ===
+outputs/logs/
 *.log
-
-# Python cache & Jupyter checkpoints
-__pycache__/
-*.py[cod]
-.ipynb_checkpoints/
-
-# Environment variables & secrets
-.env
-
-# OS & MS Office temporary metadata
+*.bak
+*.tmp
 .DS_Store
 Thumbs.db
 ~$*
