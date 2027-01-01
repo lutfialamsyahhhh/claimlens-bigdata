@@ -1,0 +1,23 @@
+{
+  "project": "ClaimLens",
+  "timestamp": "2027-01-01T19:57:34",
+  "mode": "verify-only",
+  "python_executable": "D:\\My Coding\\tubes\\claimlens-bigdata\\.venv\\Scripts\\python.exe",
+  "project_root": "D:\\My Coding\\tubes\\claimlens-bigdata",
+  "log_file": "outputs/logs/run_pipeline_20270101_195731.log",
+  "status": "PASS",
+  "return_code": 0,
+  "elapsed_sec": 3.087,
+  "prerequisite_warnings": [],
+  "manual_gui_note": "Power BI Desktop GUI refresh (.pbix/.pbip) and screenshot exports are outside headless execution.",
+  "stages": [
+    {
+      "stage_key": "verify",
+      "name": "Stage 5 - Automated Verification (verify_outputs.py)",
+      "script": "src/verify_outputs.py",
+      "status": "PASS",
+      "return_code": 0,
+      "elapsed_sec": 3.086
+    }
+  ]
+}

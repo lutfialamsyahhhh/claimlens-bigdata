@@ -1,0 +1,36 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-ID
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["pGoldPath","fact_provider_scores","dim_provider","fact_confusion_matrix","fact_fairness_audit","fact_feature_importance","fact_model_comparison","fact_monthly_trends","fact_pipeline_metrics","fact_state_service_summary","fact_threshold_curve","fact_veracity_summary","_Measures"]
+
+annotation PBI_ProTooling = ["DaxQueryView_Desktop","TMDLView_Desktop","DevMode"]
+
+ref table fact_provider_scores
+ref table dim_provider
+ref table fact_confusion_matrix
+ref table fact_fairness_audit
+ref table fact_feature_importance
+ref table fact_model_comparison
+ref table fact_monthly_trends
+ref table DateTableTemplate_a6041eb4-2141-4909-96a5-fc6ea3497f77
+ref table LocalDateTable_d7e0877d-92d3-470b-97b5-9e5e7caf08ce
+ref table fact_pipeline_metrics
+ref table fact_state_service_summary
+ref table fact_threshold_curve
+ref table fact_veracity_summary
+ref table dim_dataset_split
+ref table dim_claim_type
+ref table dim_state
+ref table Table
+ref table _Measures
+
+ref cultureInfo en-US
+

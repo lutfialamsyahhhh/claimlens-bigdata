@@ -1,0 +1,152 @@
+{
+  "stage": "Stage 2 - Ingest, Veracity Audit & Silver Parquet",
+  "status": "PASS",
+  "spark_version": "3.5.10",
+  "python_version": "3.11.9",
+  "project_root": "D:\\My Coding\\tubes\\claimlens-bigdata",
+  "hardware_note": {
+    "os": "Windows 10",
+    "logical_cpu_cores": 12,
+    "total_ram_gib": 15.23,
+    "ram_nominal": "16 GB nominal (HP Victus 15)"
+  },
+  "timings_sec": {
+    "ingest_raw": 26.986,
+    "veracity_audit": 32.062,
+    "transform_and_write_silver": 11.019,
+    "verify_readback": 1.989,
+    "total_stage2_runtime_sec": 75.104
+  },
+  "velocity": {
+    "claims_rows": 693603,
+    "all_rows": 902890,
+    "claims_rows_per_sec_total_runtime": 9235.23,
+    "all_rows_per_sec_total_runtime": 12021.86,
+    "claims_rows_per_sec_write_phase": 62946.09
+  },
+  "storage_comparison": {
+    "raw_csv_total_bytes": 123664082,
+    "raw_csv_total_mib": 117.9353,
+    "silver_parquet_total_bytes": 32347236,
+    "silver_parquet_total_mib": 30.8487,
+    "raw_to_silver_ratio": 3.823,
+    "space_saved_pct": 73.84,
+    "per_silver_dataset": {
+      "providers_labels.parquet": {
+        "bytes": 34013,
+        "mib": 0.0324
+      },
+      "beneficiaries_clean.parquet": {
+        "bytes": 3356365,
+        "mib": 3.2009
+      },
+      "claims_enriched.parquet": {
+        "bytes": 28956858,
+        "mib": 27.6154
+      }
+    }
+  },
+  "readback_verification": {
+    "row_counts": {
+      "providers_labels": 6763,
+      "beneficiaries_clean": 202524,
+      "claims_enriched": 693603
+    },
+    "expected_row_counts": {
+      "providers_labels": 6763,
+      "beneficiaries_clean": 202524,
+      "claims_enriched": 693603
+    },
+    "claims_enriched_column_count": 74,
+    "beneficiaries_clean_column_count": 31,
+    "providers_labels_column_count": 4,
+    "ClmProcedureCode_6_absent": true,
+    "ClmProcedureCode_5_present": true,
+    "DiagnosisGroupCode_dtype": "string",
+    "train_ip_leading_zero_drg_pre": 3166,
+    "train_ip_leading_zero_drg_post": 3166,
+    "train_ip_exact_067_post": 38,
+    "test_ip_leading_zero_drg_pre": 802,
+    "test_ip_leading_zero_drg_post": 802,
+    "test_nonnull_historic_audit_flag": 0,
+    "leftover_temporary_dirs": []
+  },
+  "parquet_part_files": {
+    "providers_labels": [
+      {
+        "path": "data/silver/providers_labels.parquet/part-00000-a940d1e6-487f-4782-9525-1d54eb5ea97f-c000.snappy.parquet",
+        "bytes": 33733,
+        "mib": 0.0322
+      }
+    ],
+    "beneficiaries_clean": [
+      {
+        "path": "data/silver/beneficiaries_clean.parquet/part-00000-4eef8dba-0e1e-49f4-8efc-94edf0653077-c000.snappy.parquet",
+        "bytes": 1666031,
+        "mib": 1.5889
+      },
+      {
+        "path": "data/silver/beneficiaries_clean.parquet/part-00001-4eef8dba-0e1e-49f4-8efc-94edf0653077-c000.snappy.parquet",
+        "bytes": 1664290,
+        "mib": 1.5872
+      }
+    ],
+    "claims_enriched": [
+      {
+        "path": "data/silver/claims_enriched.parquet/dataset_split=test/part-00008-1293f160-e59c-42ec-b7b3-61ce851f1800.c000.snappy.parquet",
+        "bytes": 2298480,
+        "mib": 2.192
+      },
+      {
+        "path": "data/silver/claims_enriched.parquet/dataset_split=test/part-00009-1293f160-e59c-42ec-b7b3-61ce851f1800.c000.snappy.parquet",
+        "bytes": 2980562,
+        "mib": 2.8425
+      },
+      {
+        "path": "data/silver/claims_enriched.parquet/dataset_split=test/part-00010-1293f160-e59c-42ec-b7b3-61ce851f1800.c000.snappy.parquet",
+        "bytes": 866229,
+        "mib": 0.8261
+      },
+      {
+        "path": "data/silver/claims_enriched.parquet/dataset_split=train/part-00000-1293f160-e59c-42ec-b7b3-61ce851f1800.c000.snappy.parquet",
+        "bytes": 2794400,
+        "mib": 2.6649
+      },
+      {
+        "path": "data/silver/claims_enriched.parquet/dataset_split=train/part-00001-1293f160-e59c-42ec-b7b3-61ce851f1800.c000.snappy.parquet",
+        "bytes": 2825419,
+        "mib": 2.6945
+      },
+      {
+        "path": "data/silver/claims_enriched.parquet/dataset_split=train/part-00002-1293f160-e59c-42ec-b7b3-61ce851f1800.c000.snappy.parquet",
+        "bytes": 2830638,
+        "mib": 2.6995
+      },
+      {
+        "path": "data/silver/claims_enriched.parquet/dataset_split=train/part-00003-1293f160-e59c-42ec-b7b3-61ce851f1800.c000.snappy.parquet",
+        "bytes": 2815456,
+        "mib": 2.685
+      },
+      {
+        "path": "data/silver/claims_enriched.parquet/dataset_split=train/part-00004-1293f160-e59c-42ec-b7b3-61ce851f1800.c000.snappy.parquet",
+        "bytes": 2809322,
+        "mib": 2.6792
+      },
+      {
+        "path": "data/silver/claims_enriched.parquet/dataset_split=train/part-00005-1293f160-e59c-42ec-b7b3-61ce851f1800.c000.snappy.parquet",
+        "bytes": 2836792,
+        "mib": 2.7054
+      },
+      {
+        "path": "data/silver/claims_enriched.parquet/dataset_split=train/part-00006-1293f160-e59c-42ec-b7b3-61ce851f1800.c000.snappy.parquet",
+        "bytes": 2841335,
+        "mib": 2.7097
+      },
+      {
+        "path": "data/silver/claims_enriched.parquet/dataset_split=train/part-00007-1293f160-e59c-42ec-b7b3-61ce851f1800.c000.snappy.parquet",
+        "bytes": 2833641,
+        "mib": 2.7024
+      }
+    ]
+  }
+}

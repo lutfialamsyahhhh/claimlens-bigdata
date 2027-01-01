@@ -1,0 +1,18 @@
+category,metric_name,unit,value,stage_note
+Storage,raw_csv_8_files,MiB,117.9353,"123,664,082 bytes across 8 immutable CSVs"
+Storage,silver_parquet_snappy,MiB,30.8487,"32,347,236 bytes across 3 Parquet datasets"
+Storage,gold_powerbi_csv_11_files,MiB,3.0422,"3,189,991 bytes across 11 Gold Layer CSVs"
+Storage,raw_to_silver_compression_ratio,x,3.823,73.84% disk saved
+Runtime_Stage2,ingest_raw,sec,26.986,"Strict CSV ingest (inferSchema=False, FAILFAST)"
+Runtime_Stage2,veracity_audit,sec,32.062,Full 8-table PySpark veracity audit
+Runtime_Stage2,transform_and_write_silver,sec,11.019,"Join, derive flags, write Snappy Parquet"
+Runtime_Stage2,verify_readback,sec,1.989,Disk read-back & leading-zero checks
+Runtime_Stage2,overhead_startup_cleanup,sec,3.048,Spark startup/JVM init & teardown delta (75.104 - 72.056 = 3.048 s)
+Runtime_Stage2,total_stage2_runtime_sec,sec,75.104,End-to-end Stage 2 wall-clock runtime
+Velocity_Stage2,all_rows_per_sec_total_runtime,rows/sec,12021.86,"902,890 total rows / Stage 2 total runtime"
+Velocity_Stage2,claims_rows_per_sec_write_phase,rows/sec,62946.09,"693,603 claim rows / Silver write phase"
+Runtime_Stage3,feature_agg_sec,sec,8.258,"Spark aggregation: 693,603 claims -> 6,763 providers"
+Runtime_Stage3,refit_100pct_train_sec,sec,6.275,"Refit PySpark_RF_Full & PySpark_RF_RatioOnly on 5,410 providers"
+Runtime_Stage3,test_batch_predict_sec,sec,0.7239,"Batch scoring 1,353 unlabeled Test providers"
+Runtime_Stage3,total_stage3_runtime_sec,sec,60.422,Stage 3 end-to-end runtime up to Gold export
+Velocity_Stage3,claims_to_features_rows_per_sec,rows/sec,83991.64,"693,603 Silver claim rows aggregated per second"

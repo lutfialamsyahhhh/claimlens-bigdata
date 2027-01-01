@@ -1,0 +1,49 @@
+table fact_veracity_summary
+	lineageTag: 1d0a3877-ccbd-4d83-bfa8-4a7ff0a8cf1a
+
+	column category
+		dataType: string
+		lineageTag: a5d0e46c-573a-46bf-b379-bb09bca4d805
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column metric_name
+		dataType: string
+		lineageTag: b7147163-c890-4573-8fd4-6220769f7fb6
+		summarizeBy: none
+		sourceColumn: metric_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column metric_value
+		dataType: string
+		lineageTag: 37ad526f-145f-4933-9bfb-f7974d335e70
+		summarizeBy: none
+		sourceColumn: metric_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column audit_note
+		dataType: string
+		lineageTag: c2c92ae2-d95b-45e2-b0e3-a6f1d90af43c
+		summarizeBy: none
+		sourceColumn: audit_note
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_veracity_summary = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(pGoldPath, "\") & "\fact_veracity_summary.csv"),[Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"category", type text}, {"metric_name", type text}, {"metric_value", type text}, {"audit_note", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,435 @@
+table dim_provider
+	lineageTag: ef558847-461f-4521-a291-4b02b2f19b40
+
+	column Provider
+		dataType: string
+		lineageTag: 7f9cead6-0e6e-4919-9456-a566e93b07d0
+		summarizeBy: none
+		sourceColumn: Provider
+
+		annotation SummarizationSetBy = Automatic
+
+	column dataset_split
+		dataType: string
+		lineageTag: ee3381bd-8718-469b-8b07-5102f3460af5
+		summarizeBy: none
+		sourceColumn: dataset_split
+
+		annotation SummarizationSetBy = Automatic
+
+	column service_type
+		dataType: string
+		lineageTag: ad2c891f-0975-48e3-8da3-f712d82aabf9
+		summarizeBy: none
+		sourceColumn: service_type
+		sortByColumn: service_type_sort
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column volume_bin
+		dataType: string
+		lineageTag: 73c142d5-aeda-4626-827c-b7c340c19d14
+		summarizeBy: none
+		sourceColumn: volume_bin
+		sortByColumn: volume_bin_sort
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column primary_state_code
+		dataType: string
+		lineageTag: c060acde-1be5-456a-94ff-9c8e5ab48467
+		summarizeBy: none
+		sourceColumn: primary_state_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column ip_claim_ratio
+		dataType: double
+		lineageTag: 09d0fa45-219d-4ed6-a7cb-0a7d22e9be29
+		summarizeBy: sum
+		sourceColumn: ip_claim_ratio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column mean_reimb_per_claim
+		dataType: double
+		lineageTag: c6de1050-353f-4b71-a403-7d8c5f115551
+		summarizeBy: sum
+		sourceColumn: mean_reimb_per_claim
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column std_reimb_per_claim
+		dataType: double
+		lineageTag: ca9719d7-4d12-44e6-9133-f55a3d36b9fe
+		summarizeBy: sum
+		sourceColumn: std_reimb_per_claim
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column max_to_mean_reimb_ratio
+		dataType: double
+		lineageTag: eff48472-8927-4c91-a326-f401984ead63
+		summarizeBy: sum
+		sourceColumn: max_to_mean_reimb_ratio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column mean_deductible_per_claim
+		dataType: double
+		lineageTag: 90f0304e-418a-414a-bb31-7ae83a80d081
+		summarizeBy: sum
+		sourceColumn: mean_deductible_per_claim
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column mean_claim_duration
+		dataType: double
+		lineageTag: ae580afc-8224-49dc-9762-d96a13c16e4e
+		summarizeBy: sum
+		sourceColumn: mean_claim_duration
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column mean_los_ip
+		dataType: double
+		lineageTag: 6af245c2-7939-4bf0-8268-3a41813caf77
+		summarizeBy: sum
+		sourceColumn: mean_los_ip
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column mean_diag_count
+		dataType: double
+		lineageTag: c92d6204-1d5c-44ca-ae6e-d822f207bdd4
+		summarizeBy: sum
+		sourceColumn: mean_diag_count
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column mean_proc_count
+		dataType: double
+		lineageTag: 3791f95e-79cd-49c6-a903-f1527c97026a
+		summarizeBy: sum
+		sourceColumn: mean_proc_count
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column missing_diag1_rate
+		dataType: double
+		lineageTag: 08d8ac4a-c26f-4ea4-9aaf-c01890287018
+		summarizeBy: sum
+		sourceColumn: missing_diag1_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ip_deductible_missing_rate
+		dataType: double
+		lineageTag: 690e7d45-86a8-484a-b198-a9e11310b5bc
+		summarizeBy: sum
+		sourceColumn: ip_deductible_missing_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column zero_reimb_rate
+		dataType: double
+		lineageTag: 706eeb79-e569-4f60-a38f-f85d09f37498
+		summarizeBy: sum
+		sourceColumn: zero_reimb_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column dup_event_pattern_rate
+		dataType: double
+		lineageTag: e271773c-0c27-43e3-8336-99fc62bc6fde
+		summarizeBy: sum
+		sourceColumn: dup_event_pattern_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column admit_claim_mismatch_rate
+		dataType: double
+		lineageTag: f25b7804-9469-46f3-9f2d-2d26c50e009e
+		summarizeBy: sum
+		sourceColumn: admit_claim_mismatch_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column discharge_claim_mismatch_rate
+		dataType: double
+		lineageTag: 65aa58ad-aeee-4b2c-b511-c672021a7d95
+		summarizeBy: sum
+		sourceColumn: discharge_claim_mismatch_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column claims_per_unique_bene
+		dataType: double
+		lineageTag: d333cb84-1066-419a-9d60-d5639367a2f6
+		summarizeBy: sum
+		sourceColumn: claims_per_unique_bene
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column claims_per_attending_phys
+		dataType: double
+		lineageTag: 3ca1a20d-2ac1-411a-99a3-9be0b02b2452
+		summarizeBy: sum
+		sourceColumn: claims_per_attending_phys
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column unique_diag1_per_claim
+		dataType: double
+		lineageTag: a4627d1d-bfa3-4d78-afd7-6e6e7b48e435
+		summarizeBy: sum
+		sourceColumn: unique_diag1_per_claim
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column mean_patient_age
+		dataType: double
+		lineageTag: ff2b1a5a-8ff8-40fe-8898-e9b9ff149c2c
+		summarizeBy: sum
+		sourceColumn: mean_patient_age
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pct_renal_disease
+		dataType: double
+		lineageTag: 09109006-0472-441b-9d1a-f4c4fa2603ee
+		summarizeBy: sum
+		sourceColumn: pct_renal_disease
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column mean_chronic_count
+		dataType: double
+		lineageTag: e802afad-f679-4cab-ac79-47be91e6b173
+		summarizeBy: sum
+		sourceColumn: mean_chronic_count
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pct_deceased_bene
+		dataType: double
+		lineageTag: 18aa5e82-4fdd-4d40-8600-776799feb136
+		summarizeBy: sum
+		sourceColumn: pct_deceased_bene
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pct_neg_annual_amt_bene
+		dataType: double
+		lineageTag: 4c35fed6-ea54-4446-ba6e-3e90e9ce7ee1
+		summarizeBy: sum
+		sourceColumn: pct_neg_annual_amt_bene
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pct_has_operating_phys
+		dataType: double
+		lineageTag: 1383ed85-7e06-4172-a3d4-022ff7996ecb
+		summarizeBy: sum
+		sourceColumn: pct_has_operating_phys
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pct_has_other_phys
+		dataType: double
+		lineageTag: d240162a-139a-43ed-90c6-bac1eae60384
+		summarizeBy: sum
+		sourceColumn: pct_has_other_phys
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column n_claims
+		dataType: double
+		lineageTag: eb7698a9-edc3-4915-8c9e-aea737adf5a3
+		summarizeBy: sum
+		sourceColumn: n_claims
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column n_ip_claims
+		dataType: double
+		lineageTag: a5e54c61-ea2d-44e6-b507-97ca7ca82d57
+		summarizeBy: sum
+		sourceColumn: n_ip_claims
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column n_op_claims
+		dataType: double
+		lineageTag: 10f2e879-a234-4de8-84ae-753dff335af4
+		summarizeBy: sum
+		sourceColumn: n_op_claims
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_reimb
+		dataType: double
+		lineageTag: abf2516b-f908-4cb1-9191-175638d37b8f
+		summarizeBy: sum
+		sourceColumn: total_reimb
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column unique_bene_count
+		dataType: double
+		lineageTag: 1c0725d3-7c3b-4556-86df-3e42f9d6d1e8
+		summarizeBy: sum
+		sourceColumn: unique_bene_count
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column unique_attending_phys
+		dataType: double
+		lineageTag: 6e82e882-3782-43cc-b811-941fafe9642a
+		summarizeBy: sum
+		sourceColumn: unique_attending_phys
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column unique_diag1_count
+		dataType: double
+		lineageTag: 5c0e4189-f6b2-4865-9609-171cb1b20f18
+		summarizeBy: sum
+		sourceColumn: unique_diag1_count
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ip_reimb_total
+		dataType: double
+		lineageTag: 42a20ab1-24ef-4842-adc0-abb5ced3e5f8
+		summarizeBy: sum
+		sourceColumn: ip_reimb_total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column op_reimb_total
+		dataType: double
+		lineageTag: af8166a1-3815-48b5-94d1-86e59ad66a09
+		summarizeBy: sum
+		sourceColumn: op_reimb_total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_deductible
+		dataType: double
+		lineageTag: 3145afe4-8aee-4101-8bcc-4b14ee35e2af
+		summarizeBy: sum
+		sourceColumn: total_deductible
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column volume_bin_sort
+		dataType: int64
+		formatString: 0
+		lineageTag: 30e5de72-2d39-4df8-94ce-bb440afad3ad
+		summarizeBy: none
+		sourceColumn: volume_bin_sort
+
+		annotation SummarizationSetBy = User
+
+	column service_type_sort
+		dataType: int64
+		formatString: 0
+		lineageTag: 8856c2a2-7b85-4ee8-82d0-da88faee48ee
+		summarizeBy: none
+		sourceColumn: service_type_sort
+
+		annotation SummarizationSetBy = User
+
+	partition dim_provider = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(pGoldPath, "\") & "\dim_provider.csv"), [Delimiter=",", Columns=40, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type with Locale" = Table.TransformColumnTypes(#"Promoted Headers", {{"ip_claim_ratio", type number}, {"mean_reimb_per_claim", type number}, {"std_reimb_per_claim", type number}, {"max_to_mean_reimb_ratio", type number}, {"mean_deductible_per_claim", type number}, {"mean_claim_duration", type number}, {"mean_los_ip", type number}, {"mean_diag_count", type number}, {"mean_proc_count", type number}, {"missing_diag1_rate", type number}, {"ip_deductible_missing_rate", type number}, {"zero_reimb_rate", type number}, {"dup_event_pattern_rate", type number}, {"admit_claim_mismatch_rate", type number}, {"discharge_claim_mismatch_rate", type number}, {"claims_per_unique_bene", type number}, {"claims_per_attending_phys", type number}, {"unique_diag1_per_claim", type number}, {"mean_patient_age", type number}, {"pct_renal_disease", type number}, {"mean_chronic_count", type number}, {"pct_deceased_bene", type number}, {"pct_neg_annual_amt_bene", type number}, {"pct_has_operating_phys", type number}, {"pct_has_other_phys", type number}, {"n_claims", type number}, {"n_ip_claims", type number}, {"n_op_claims", type number}, {"total_reimb", type number}, {"unique_bene_count", type number}, {"unique_attending_phys", type number}, {"unique_diag1_count", type number}, {"ip_reimb_total", type number}, {"op_reimb_total", type number}, {"total_deductible", type number}}, "en-US"),
+				    #"Added Conditional Column" = Table.AddColumn(#"Changed Type with Locale", "volume_bin_sort", each if [volume_bin] = "1-10" then 1 else if [volume_bin] = "11-50" then 2 else if [volume_bin] = "51-200" then 3 else if [volume_bin] = "201-1000" then 4 else if [volume_bin] = ">1000" then 5 else 99),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Added Conditional Column",{{"volume_bin_sort", Int64.Type}}),
+				    #"Added Conditional Column1" = Table.AddColumn(#"Changed Type", "service_type_sort", each if [service_type] = "Both" then 1 else if [service_type] = "IP_only" then 2 else if [service_type] = "OP_only" then 3 else 99),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Added Conditional Column1",{{"volume_bin_sort", Int64.Type}, {"service_type_sort", Int64.Type}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

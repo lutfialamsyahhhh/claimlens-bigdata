@@ -1,0 +1,361 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "94eb489cf1391f1cd34d",
+  "position": {
+    "x": 16,
+    "y": 318,
+    "z": 400,
+    "height": 198,
+    "width": 396,
+    "tabOrder": 400
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_confusion_matrix"
+                    }
+                  },
+                  "Property": "model_name"
+                }
+              },
+              "queryRef": "fact_confusion_matrix.model_name",
+              "nativeQueryRef": "model_name",
+              "displayName": "Model"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_confusion_matrix"
+                    }
+                  },
+                  "Property": "threshold_label"
+                }
+              },
+              "queryRef": "fact_confusion_matrix.threshold_label",
+              "nativeQueryRef": "threshold_label",
+              "displayName": "Mode"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_confusion_matrix"
+                    }
+                  },
+                  "Property": "threshold_value"
+                }
+              },
+              "queryRef": "fact_confusion_matrix.threshold_value",
+              "nativeQueryRef": "threshold_value",
+              "displayName": "Thr"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_confusion_matrix"
+                    }
+                  },
+                  "Property": "tp"
+                }
+              },
+              "queryRef": "fact_confusion_matrix.tp",
+              "nativeQueryRef": "tp",
+              "displayName": "TP"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_confusion_matrix"
+                    }
+                  },
+                  "Property": "fp"
+                }
+              },
+              "queryRef": "fact_confusion_matrix.fp",
+              "nativeQueryRef": "fp",
+              "displayName": "FP"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_confusion_matrix"
+                    }
+                  },
+                  "Property": "tn"
+                }
+              },
+              "queryRef": "fact_confusion_matrix.tn",
+              "nativeQueryRef": "tn",
+              "displayName": "TN"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_confusion_matrix"
+                    }
+                  },
+                  "Property": "fn"
+                }
+              },
+              "queryRef": "fact_confusion_matrix.fn",
+              "nativeQueryRef": "fn",
+              "displayName": "FN"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_confusion_matrix"
+                    }
+                  },
+                  "Property": "precision"
+                }
+              },
+              "queryRef": "fact_confusion_matrix.precision",
+              "nativeQueryRef": "precision",
+              "displayName": "P"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_confusion_matrix"
+                    }
+                  },
+                  "Property": "recall"
+                }
+              },
+              "queryRef": "fact_confusion_matrix.recall",
+              "nativeQueryRef": "recall",
+              "displayName": "R"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_confusion_matrix"
+                    }
+                  },
+                  "Property": "f1"
+                }
+              },
+              "queryRef": "fact_confusion_matrix.f1",
+              "nativeQueryRef": "f1",
+              "displayName": "F1"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_confusion_matrix"
+                  }
+                },
+                "Property": "model_name"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "7.0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "7.0D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Confusion Matrix (t=0.50 vs t_op)'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8.5D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

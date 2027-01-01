@@ -1,0 +1,39 @@
+relationship 756b8cc3-3d61-49a0-84f3-e813e23ce021
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_monthly_trends.claim_year_month
+	toColumn: LocalDateTable_d7e0877d-92d3-470b-97b5-9e5e7caf08ce.Date
+
+relationship dc1a1d32-cca9-7b50-46c0-b0264a4543c9
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: dim_provider.Provider
+	toColumn: fact_provider_scores.Provider
+
+relationship c1639954-4881-38b7-05f0-a8f6ba7b42d9
+	fromColumn: dim_provider.dataset_split
+	toColumn: dim_dataset_split.dataset_split
+
+relationship 6333099f-53c2-adb6-e4cd-8b9c2f064716
+	fromColumn: fact_state_service_summary.dataset_split
+	toColumn: dim_dataset_split.dataset_split
+
+relationship 1227b4f4-1842-f3d5-a248-74964a848e2e
+	fromColumn: fact_monthly_trends.dataset_split
+	toColumn: dim_dataset_split.dataset_split
+
+relationship 3a34bea9-e421-98fc-2604-ea8033ca7873
+	fromColumn: fact_state_service_summary.claim_type
+	toColumn: dim_claim_type.claim_type
+
+relationship aa39a73e-57d7-acc1-325a-d9a93ccbad4b
+	fromColumn: fact_monthly_trends.claim_type
+	toColumn: dim_claim_type.claim_type
+
+relationship 452fd644-fa23-fddf-532c-e1f42b261f2c
+	fromColumn: dim_provider.primary_state_code
+	toColumn: dim_state.primary_state_code
+
+relationship 582df5bc-2daa-e7d3-3865-731e7846733a
+	fromColumn: fact_state_service_summary.primary_state_code
+	toColumn: dim_state.primary_state_code
+

@@ -1,0 +1,168 @@
+table_name,column_name,row_count,null_count,null_pct,note
+train_labels,Provider,5410,0,0.0,
+train_labels,PotentialFraud,5410,0,0.0,"Mapped to historic_audit_flag ('Yes'->1, 'No'->0; historical audit signal)"
+test_labels,Provider,1353,0,0.0,
+train_bene,BeneID,138556,0,0.0,
+train_bene,DOB,138556,0,0.0,
+train_bene,DOD,138556,137135,98.9744,Normal: alive / no death date recorded
+train_bene,Gender,138556,0,0.0,
+train_bene,Race,138556,0,0.0,EXCLUDE_FROM_ML_FEATURES (audit/provenance only; M14 risk)
+train_bene,RenalDiseaseIndicator,138556,0,0.0,"Also encoded as renal_flag ('Y'->1, '0'->0)"
+train_bene,State,138556,0,0.0,
+train_bene,County,138556,0,0.0,
+train_bene,NoOfMonths_PartACov,138556,0,0.0,
+train_bene,NoOfMonths_PartBCov,138556,0,0.0,
+train_bene,ChronicCond_Alzheimer,138556,0,0.0,"Mapped to chronic_alzheimer (1->1, 2->0)"
+train_bene,ChronicCond_Heartfailure,138556,0,0.0,"Mapped to chronic_heartfailure (1->1, 2->0)"
+train_bene,ChronicCond_KidneyDisease,138556,0,0.0,"Mapped to chronic_kidneydisease (1->1, 2->0)"
+train_bene,ChronicCond_Cancer,138556,0,0.0,"Mapped to chronic_cancer (1->1, 2->0)"
+train_bene,ChronicCond_ObstrPulmonary,138556,0,0.0,"Mapped to chronic_obstrpulmonary (1->1, 2->0)"
+train_bene,ChronicCond_Depression,138556,0,0.0,"Mapped to chronic_depression (1->1, 2->0)"
+train_bene,ChronicCond_Diabetes,138556,0,0.0,"Mapped to chronic_diabetes (1->1, 2->0)"
+train_bene,ChronicCond_IschemicHeart,138556,0,0.0,"Mapped to chronic_ischemicheart (1->1, 2->0)"
+train_bene,ChronicCond_Osteoporasis,138556,0,0.0,"Mapped to chronic_osteoporosis (1->1, 2->0)"
+train_bene,ChronicCond_rheumatoidarthritis,138556,0,0.0,"Mapped to chronic_rheumatoidarthritis (1->1, 2->0)"
+train_bene,ChronicCond_stroke,138556,0,0.0,"Mapped to chronic_stroke (1->1, 2->0)"
+train_bene,IPAnnualReimbursementAmt,138556,0,0.0,
+train_bene,IPAnnualDeductibleAmt,138556,0,0.0,
+train_bene,OPAnnualReimbursementAmt,138556,0,0.0,
+train_bene,OPAnnualDeductibleAmt,138556,0,0.0,
+test_bene,BeneID,63968,0,0.0,
+test_bene,DOB,63968,0,0.0,
+test_bene,DOD,63968,63394,99.1027,Normal: alive / no death date recorded
+test_bene,Gender,63968,0,0.0,
+test_bene,Race,63968,0,0.0,EXCLUDE_FROM_ML_FEATURES (audit/provenance only; M14 risk)
+test_bene,RenalDiseaseIndicator,63968,0,0.0,"Also encoded as renal_flag ('Y'->1, '0'->0)"
+test_bene,State,63968,0,0.0,
+test_bene,County,63968,0,0.0,
+test_bene,NoOfMonths_PartACov,63968,0,0.0,
+test_bene,NoOfMonths_PartBCov,63968,0,0.0,
+test_bene,ChronicCond_Alzheimer,63968,0,0.0,"Mapped to chronic_alzheimer (1->1, 2->0)"
+test_bene,ChronicCond_Heartfailure,63968,0,0.0,"Mapped to chronic_heartfailure (1->1, 2->0)"
+test_bene,ChronicCond_KidneyDisease,63968,0,0.0,"Mapped to chronic_kidneydisease (1->1, 2->0)"
+test_bene,ChronicCond_Cancer,63968,0,0.0,"Mapped to chronic_cancer (1->1, 2->0)"
+test_bene,ChronicCond_ObstrPulmonary,63968,0,0.0,"Mapped to chronic_obstrpulmonary (1->1, 2->0)"
+test_bene,ChronicCond_Depression,63968,0,0.0,"Mapped to chronic_depression (1->1, 2->0)"
+test_bene,ChronicCond_Diabetes,63968,0,0.0,"Mapped to chronic_diabetes (1->1, 2->0)"
+test_bene,ChronicCond_IschemicHeart,63968,0,0.0,"Mapped to chronic_ischemicheart (1->1, 2->0)"
+test_bene,ChronicCond_Osteoporasis,63968,0,0.0,"Mapped to chronic_osteoporosis (1->1, 2->0)"
+test_bene,ChronicCond_rheumatoidarthritis,63968,0,0.0,"Mapped to chronic_rheumatoidarthritis (1->1, 2->0)"
+test_bene,ChronicCond_stroke,63968,0,0.0,"Mapped to chronic_stroke (1->1, 2->0)"
+test_bene,IPAnnualReimbursementAmt,63968,0,0.0,
+test_bene,IPAnnualDeductibleAmt,63968,0,0.0,
+test_bene,OPAnnualReimbursementAmt,63968,0,0.0,
+test_bene,OPAnnualDeductibleAmt,63968,0,0.0,
+train_ip,BeneID,40474,0,0.0,
+train_ip,ClaimID,40474,0,0.0,
+train_ip,ClaimStartDt,40474,0,0.0,
+train_ip,ClaimEndDt,40474,0,0.0,
+train_ip,Provider,40474,0,0.0,
+train_ip,InscClaimAmtReimbursed,40474,0,0.0,
+train_ip,AttendingPhysician,40474,112,0.2767,
+train_ip,OperatingPhysician,40474,16644,41.1227,Optional physician role; tracked via has_operating_phys / has_other_phys
+train_ip,OtherPhysician,40474,35784,88.4123,Optional physician role; tracked via has_operating_phys / has_other_phys
+train_ip,AdmissionDt,40474,0,0.0,
+train_ip,ClmAdmitDiagnosisCode,40474,0,0.0,
+train_ip,DeductibleAmtPaid,40474,899,2.2212,Missing IP deductible; tracked via ip_deductible_is_missing
+train_ip,DischargeDt,40474,0,0.0,
+train_ip,DiagnosisGroupCode,40474,0,0.0,DRG code preserved as StringType (leading zeros retained)
+train_ip,ClmDiagnosisCode_1,40474,0,0.0,
+train_ip,ClmDiagnosisCode_2,40474,226,0.5584,
+train_ip,ClmDiagnosisCode_3,40474,676,1.6702,
+train_ip,ClmDiagnosisCode_4,40474,1534,3.7901,
+train_ip,ClmDiagnosisCode_5,40474,2894,7.1503,
+train_ip,ClmDiagnosisCode_6,40474,4838,11.9534,
+train_ip,ClmDiagnosisCode_7,40474,7258,17.9325,
+train_ip,ClmDiagnosisCode_8,40474,9942,24.5639,
+train_ip,ClmDiagnosisCode_9,40474,13497,33.3473,
+train_ip,ClmDiagnosisCode_10,40474,36547,90.2975,
+train_ip,ClmProcedureCode_1,40474,17326,42.8077,
+train_ip,ClmProcedureCode_2,40474,35020,86.5247,
+train_ip,ClmProcedureCode_3,40474,39509,97.6158,
+train_ip,ClmProcedureCode_4,40474,40358,99.7134,
+train_ip,ClmProcedureCode_5,40474,40465,99.9778,"RETAINED_FOR_PROC_COUNT (ultra-sparse in IP, counted in proc_code_count)"
+train_ip,ClmProcedureCode_6,40474,40474,100.0,DROP_DOCUMENTED (100% null across all 4 claim tables)
+test_ip,BeneID,9551,0,0.0,
+test_ip,ClaimID,9551,0,0.0,
+test_ip,ClaimStartDt,9551,0,0.0,
+test_ip,ClaimEndDt,9551,0,0.0,
+test_ip,Provider,9551,0,0.0,
+test_ip,InscClaimAmtReimbursed,9551,0,0.0,
+test_ip,AttendingPhysician,9551,31,0.3246,
+test_ip,OperatingPhysician,9551,3962,41.4826,Optional physician role; tracked via has_operating_phys / has_other_phys
+test_ip,OtherPhysician,9551,8538,89.3938,Optional physician role; tracked via has_operating_phys / has_other_phys
+test_ip,AdmissionDt,9551,0,0.0,
+test_ip,ClmAdmitDiagnosisCode,9551,0,0.0,
+test_ip,DeductibleAmtPaid,9551,196,2.0521,Missing IP deductible; tracked via ip_deductible_is_missing
+test_ip,DischargeDt,9551,0,0.0,
+test_ip,DiagnosisGroupCode,9551,0,0.0,DRG code preserved as StringType (leading zeros retained)
+test_ip,ClmDiagnosisCode_1,9551,0,0.0,
+test_ip,ClmDiagnosisCode_2,9551,54,0.5654,
+test_ip,ClmDiagnosisCode_3,9551,169,1.7694,
+test_ip,ClmDiagnosisCode_4,9551,404,4.2299,
+test_ip,ClmDiagnosisCode_5,9551,719,7.528,
+test_ip,ClmDiagnosisCode_6,9551,1197,12.5327,
+test_ip,ClmDiagnosisCode_7,9551,1736,18.1761,
+test_ip,ClmDiagnosisCode_8,9551,2360,24.7095,
+test_ip,ClmDiagnosisCode_9,9551,3238,33.9022,
+test_ip,ClmDiagnosisCode_10,9551,8664,90.713,
+test_ip,ClmProcedureCode_1,9551,4118,43.1159,
+test_ip,ClmProcedureCode_2,9551,8297,86.8705,
+test_ip,ClmProcedureCode_3,9551,9328,97.6652,
+test_ip,ClmProcedureCode_4,9551,9522,99.6964,
+test_ip,ClmProcedureCode_5,9551,9549,99.9791,"RETAINED_FOR_PROC_COUNT (ultra-sparse in IP, counted in proc_code_count)"
+test_ip,ClmProcedureCode_6,9551,9551,100.0,DROP_DOCUMENTED (100% null across all 4 claim tables)
+train_op,BeneID,517737,0,0.0,
+train_op,ClaimID,517737,0,0.0,
+train_op,ClaimStartDt,517737,0,0.0,
+train_op,ClaimEndDt,517737,0,0.0,
+train_op,Provider,517737,0,0.0,
+train_op,InscClaimAmtReimbursed,517737,0,0.0,
+train_op,AttendingPhysician,517737,1396,0.2696,
+train_op,OperatingPhysician,517737,427120,82.4975,Optional physician role; tracked via has_operating_phys / has_other_phys
+train_op,OtherPhysician,517737,322691,62.3272,Optional physician role; tracked via has_operating_phys / has_other_phys
+train_op,ClmDiagnosisCode_1,517737,10453,2.019,Missing primary diagnosis code in OP; tracked via missing_diag1_flag
+train_op,ClmDiagnosisCode_2,517737,195380,37.7373,
+train_op,ClmDiagnosisCode_3,517737,314480,60.7413,
+train_op,ClmDiagnosisCode_4,517737,392141,75.7414,
+train_op,ClmDiagnosisCode_5,517737,443393,85.6406,
+train_op,ClmDiagnosisCode_6,517737,468981,90.5829,
+train_op,ClmDiagnosisCode_7,517737,484776,93.6336,
+train_op,ClmDiagnosisCode_8,517737,494825,95.5746,
+train_op,ClmDiagnosisCode_9,517737,502899,97.1341,
+train_op,ClmDiagnosisCode_10,517737,516654,99.7908,
+train_op,ClmProcedureCode_1,517737,517575,99.9687,
+train_op,ClmProcedureCode_2,517737,517701,99.993,
+train_op,ClmProcedureCode_3,517737,517733,99.9992,
+train_op,ClmProcedureCode_4,517737,517735,99.9996,
+train_op,ClmProcedureCode_5,517737,517737,100.0,"RETAINED_FOR_PROC_COUNT (100% null in OP, ultra-sparse in IP)"
+train_op,ClmProcedureCode_6,517737,517737,100.0,DROP_DOCUMENTED (100% null across all 4 claim tables)
+train_op,DeductibleAmtPaid,517737,0,0.0,
+train_op,ClmAdmitDiagnosisCode,517737,412312,79.6373,Expected high missingness for OP claims without admission diagnosis
+test_op,BeneID,125841,0,0.0,
+test_op,ClaimID,125841,0,0.0,
+test_op,ClaimStartDt,125841,0,0.0,
+test_op,ClaimEndDt,125841,0,0.0,
+test_op,Provider,125841,0,0.0,
+test_op,InscClaimAmtReimbursed,125841,0,0.0,
+test_op,AttendingPhysician,125841,316,0.2511,
+test_op,OperatingPhysician,125841,104237,82.8323,Optional physician role; tracked via has_operating_phys / has_other_phys
+test_op,OtherPhysician,125841,78222,62.1594,Optional physician role; tracked via has_operating_phys / has_other_phys
+test_op,ClmDiagnosisCode_1,125841,2578,2.0486,Missing primary diagnosis code in OP; tracked via missing_diag1_flag
+test_op,ClmDiagnosisCode_2,125841,47731,37.9296,
+test_op,ClmDiagnosisCode_3,125841,76575,60.8506,
+test_op,ClmDiagnosisCode_4,125841,95371,75.7869,
+test_op,ClmDiagnosisCode_5,125841,107875,85.7233,
+test_op,ClmDiagnosisCode_6,125841,114035,90.6183,
+test_op,ClmDiagnosisCode_7,125841,117871,93.6666,
+test_op,ClmDiagnosisCode_8,125841,120310,95.6048,
+test_op,ClmDiagnosisCode_9,125841,122278,97.1686,
+test_op,ClmDiagnosisCode_10,125841,125578,99.791,
+test_op,ClmProcedureCode_1,125841,125807,99.973,
+test_op,ClmProcedureCode_2,125841,125832,99.9928,
+test_op,ClmProcedureCode_3,125841,125839,99.9984,
+test_op,ClmProcedureCode_4,125841,125841,100.0,
+test_op,ClmProcedureCode_5,125841,125841,100.0,"RETAINED_FOR_PROC_COUNT (100% null in OP, ultra-sparse in IP)"
+test_op,ClmProcedureCode_6,125841,125841,100.0,DROP_DOCUMENTED (100% null across all 4 claim tables)
+test_op,DeductibleAmtPaid,125841,0,0.0,
+test_op,ClmAdmitDiagnosisCode,125841,100036,79.494,Expected high missingness for OP claims without admission diagnosis

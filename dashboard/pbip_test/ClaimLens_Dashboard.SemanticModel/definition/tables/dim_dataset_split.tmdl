@@ -1,0 +1,25 @@
+table dim_dataset_split
+	lineageTag: c8097849-a2e1-4788-a3e3-649703c7ef8a
+
+	column dataset_split
+		lineageTag: d052fb40-ae4c-4342-8d91-937eebd503da
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [dataset_split]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_dataset_split = calculated
+		mode: import
+		source =
+				
+				DISTINCT(
+				    UNION(
+				        SELECTCOLUMNS(dim_provider, "dataset_split", dim_provider[dataset_split]),
+				        SELECTCOLUMNS(fact_state_service_summary, "dataset_split", fact_state_service_summary[dataset_split]),
+				        SELECTCOLUMNS(fact_monthly_trends, "dataset_split", fact_monthly_trends[dataset_split])
+				    )
+				)
+
+	annotation PBI_Id = de0c1a9364a44897ad8a60d5827454af
+

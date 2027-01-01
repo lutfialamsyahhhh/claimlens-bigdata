@@ -1,0 +1,77 @@
+table fact_feature_importance
+	lineageTag: 796ba70e-39fd-47b9-9a7f-e6c1f80aab57
+
+	column model_name
+		dataType: string
+		lineageTag: 95300fdb-e11d-40c1-b25b-d403d5e9dc1a
+		summarizeBy: none
+		sourceColumn: model_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column feature_set
+		dataType: string
+		lineageTag: d09df4e2-58dc-42e8-84f4-4dc57bb73005
+		summarizeBy: none
+		sourceColumn: feature_set
+
+		annotation SummarizationSetBy = Automatic
+
+	column metric_type
+		dataType: string
+		lineageTag: 9c498a1a-db85-475c-8c7e-99e2fd2eb011
+		summarizeBy: none
+		sourceColumn: metric_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column feature_name
+		dataType: string
+		lineageTag: 6a76cf0f-74f4-4439-9caa-a1d1cfde1d46
+		summarizeBy: none
+		sourceColumn: feature_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column feature_group
+		dataType: string
+		lineageTag: 95177bce-6f14-4ae0-b671-2d08bd6a2796
+		summarizeBy: none
+		sourceColumn: feature_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column value
+		dataType: double
+		lineageTag: d0526509-aa74-4e6e-aa85-1995351eea71
+		summarizeBy: sum
+		sourceColumn: value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column abs_value
+		dataType: double
+		lineageTag: 6214461a-2da4-4f8a-b6b9-072201d00c6f
+		summarizeBy: sum
+		sourceColumn: abs_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_feature_importance = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(pGoldPath, "\") & "\fact_feature_importance.csv"),[Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"model_name", type text}, {"feature_set", type text}, {"metric_type", type text}, {"feature_name", type text}, {"feature_group", type text}, {"value", type number}, {"abs_value", type number}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

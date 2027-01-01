@@ -1,0 +1,186 @@
+table fact_fairness_audit
+	lineageTag: 68e76389-f38d-427a-909c-f7c4c68e72e9
+
+	column model_variant
+		dataType: string
+		lineageTag: bfc76985-db42-40ae-8329-256a210ede58
+		summarizeBy: none
+		sourceColumn: model_variant
+
+		annotation SummarizationSetBy = Automatic
+
+	column threshold_mode
+		dataType: string
+		lineageTag: 8568f264-3c6e-4bf1-999b-7aeefe177d61
+		summarizeBy: none
+		sourceColumn: threshold_mode
+
+		annotation SummarizationSetBy = Automatic
+
+	column threshold_value
+		dataType: double
+		lineageTag: 1e62382f-ddb8-4178-a9c9-33b343056115
+		summarizeBy: sum
+		sourceColumn: threshold_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column group_type
+		dataType: string
+		lineageTag: b41cdaa3-6ab6-4b06-bbe6-b50dd5a28058
+		summarizeBy: none
+		sourceColumn: group_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column group_value
+		dataType: string
+		lineageTag: f55b01c7-5384-40e6-8a9b-710b819e7f75
+		summarizeBy: none
+		sourceColumn: group_value
+		sortByColumn: group_value_sort
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_providers
+		dataType: int64
+		formatString: 0
+		lineageTag: 5b38777c-4ca7-4f90-85c5-db95fe15a776
+		summarizeBy: sum
+		sourceColumn: n_providers
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_actual_pos
+		dataType: int64
+		formatString: 0
+		lineageTag: 061c9f15-fe20-4608-acee-fbe0f65844e8
+		summarizeBy: sum
+		sourceColumn: n_actual_pos
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_positive_rate
+		dataType: double
+		lineageTag: d0d41f29-ed8d-4f3e-b29c-51d44c78c0c7
+		summarizeBy: sum
+		sourceColumn: actual_positive_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column n_flagged
+		dataType: int64
+		formatString: 0
+		lineageTag: 895c5be9-fe02-4c93-af07-4df04f022dd6
+		summarizeBy: sum
+		sourceColumn: n_flagged
+
+		annotation SummarizationSetBy = Automatic
+
+	column predicted_flag_rate
+		dataType: double
+		lineageTag: 84435b74-2ff9-4be4-a726-f5791beeb476
+		summarizeBy: sum
+		sourceColumn: predicted_flag_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column tp
+		dataType: int64
+		formatString: 0
+		lineageTag: 2507d682-9947-4efa-929b-3a7674f39a11
+		summarizeBy: sum
+		sourceColumn: tp
+
+		annotation SummarizationSetBy = Automatic
+
+	column fp
+		dataType: int64
+		formatString: 0
+		lineageTag: d781a13c-30d0-432a-8831-e9f939db2f2f
+		summarizeBy: sum
+		sourceColumn: fp
+
+		annotation SummarizationSetBy = Automatic
+
+	column tn
+		dataType: int64
+		formatString: 0
+		lineageTag: e2727d4b-0a55-4971-9028-b61bf9f51b72
+		summarizeBy: sum
+		sourceColumn: tn
+
+		annotation SummarizationSetBy = Automatic
+
+	column fn
+		dataType: int64
+		formatString: 0
+		lineageTag: c0e47e2e-5963-4464-8d13-dac5481a3a29
+		summarizeBy: sum
+		sourceColumn: fn
+
+		annotation SummarizationSetBy = Automatic
+
+	column tpr_recall
+		dataType: double
+		lineageTag: a3a5f77d-d613-405d-ada3-7309cfcc8b62
+		summarizeBy: sum
+		sourceColumn: tpr_recall
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column fpr
+		dataType: double
+		lineageTag: f8108a89-197a-48a4-b18f-b55afe4de489
+		summarizeBy: sum
+		sourceColumn: fpr
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column precision
+		dataType: double
+		lineageTag: 6ec20994-4fa3-4373-b867-14addc901d23
+		summarizeBy: sum
+		sourceColumn: precision
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column group_value_sort
+		dataType: int64
+		formatString: 0
+		lineageTag: bd406693-9f52-4728-8bfe-5d8a3916c6e8
+		summarizeBy: none
+		sourceColumn: group_value_sort
+
+		annotation SummarizationSetBy = User
+
+	partition fact_fairness_audit = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(pGoldPath, "\") & "\fact_fairness_audit.csv"),[Delimiter=",", Columns=17, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"model_variant", type text}, {"threshold_mode", type text}, {"threshold_value", type number}, {"group_type", type text}, {"group_value", type text}, {"n_providers", Int64.Type}, {"n_actual_pos", Int64.Type}, {"actual_positive_rate", type number}, {"n_flagged", Int64.Type}, {"predicted_flag_rate", type number}, {"tp", Int64.Type}, {"fp", Int64.Type}, {"tn", Int64.Type}, {"fn", Int64.Type}, {"tpr_recall", type number}, {"fpr", type number}, {"precision", type number}}, "en-US"),
+				    #"Added Conditional Column" = Table.AddColumn(#"Changed Type", "group_value_sort", each if [group_value] = "1-10" then 1 else if [group_value] = "11-50" then 2 else if [group_value] = "51-200" then 3 else if [group_value] = "201-1000" then 4 else if [group_value] = ">1000" then 5 else if [group_value] = "Both" then 6 else if [group_value] = "IP_only" then 7 else if [group_value] = "OP_only" then 8 else 99),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Added Conditional Column",{{"group_value_sort", Int64.Type}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

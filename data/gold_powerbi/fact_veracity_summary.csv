@@ -1,0 +1,31 @@
+category,metric_name,metric_value,audit_note
+Volume,raw_csv_total_rows,902890,Across 8 immutable CSV files in data/raw/
+Volume,raw_csv_total_mib,117.94,Total raw CSV disk size (MiB)
+Duplicates,full_row_duplicates_all_tables,0,Zero exact duplicate rows in all 8 CSV tables
+Duplicates,primary_key_duplicates_all_tables,0,"Zero PK duplicates (Provider, BeneID, ClaimID)"
+Integrity,provider_overlap_train_vs_test,0,Disjoint train/test providers (zero provider leakage)
+Integrity,bene_overlap_train_vs_test_count,54452,85.12% of Test_Bene; 0 attribute diffs across 25 cols; raw BeneID excluded from ML
+Integrity,combined_unique_bene_train_union_test,148072,Unique beneficiaries across Train union Test
+Integrity,orphan_keys_all_splits,0,Zero orphan Provider/BeneID and zero providers/beneficiaries without claims
+Missingness,ClmProcedureCode_6_null_pct,100.00%,DROP_DOCUMENTED across all 4 claim tables
+Missingness,ClmProcedureCode_5_null_pct_train_ip,99.98%,"RETAINED_FOR_PROC_COUNT (100% null in OP, ultra-sparse in IP)"
+Missingness,ClmDiagnosisCode_1_null_train_op,10453 (2.02%),Tracked via missing_diag1_flag
+Missingness,ClmAdmitDiagnosisCode_null_train_op,412312 (79.64%),Expected missingness for OP claims without admission diag
+Missingness,DeductibleAmtPaid_null_train_ip,899 (2.22%),"Tracked via ip_deductible_is_missing; flag=0: 2.29%, flag=1: 2.17%"
+ConstantCheck,DeductibleAmtPaid_nonnull_ip_value,1068.0,"Constant across all non-null IP rows (min=median=mean=max=1068.0, std=0.0, monetary units)"
+CodeFidelity,DiagnosisGroupCode_leading_zero_train_ip,3166,Preserved as StringType in Silver Parquet (exact '067': 38)
+CodeFidelity,DiagnosisGroupCode_leading_zero_test_ip,802,Preserved as StringType in Silver Parquet (exact '067': 11)
+CodeFidelity,ClmDiagnosisCode_1_alpha_rows_train_op,99724,"Alphanumeric ICD-style codes (e.g., V/E prefixes) preserved as StringType"
+Ethics_M14,Race_column_policy,EXCLUDE_FROM_ML_FEATURES,Retained in Silver for audit/provenance only; no official dictionary & discrimination risk
+NumericAnomaly,IPAnnualReimbursementAmt_neg_count,"train=15, test=9","Flagged via has_neg_annual_amt (rows retained, monetary units)"
+NumericAnomaly,OPAnnualReimbursementAmt_neg_count,"train=12, test=2","Flagged via has_neg_annual_amt (rows retained, monetary units)"
+NumericAnomaly,InscClaimAmtReimbursed_zero_count,"train_ip=1085, train_op=19568",Zero negative claim reimbursements; zero rows flagged via zero_reimb_flag
+DateCheck,chronological_violations_all,0,"ClaimEnd<Start, Discharge<Admission, DOD<DOB, Claim>DOD all 0 in Train & Test"
+DateCheck,admission_ne_claim_start_ip,"train=32, test=11",Tracked via admit_claim_dt_mismatch
+DateCheck,discharge_ne_claim_end_ip,"train=17, test=3",Tracked via discharge_claim_dt_mismatch
+DupPattern,is_dup_event_pattern_train,"extra_rows=81, flagged_rows=162","81 groups share (split, BeneID, Provider, Start, End, Reimb); extra_rows=SUM(cnt-1), flagged_rows=all rows with cnt>1"
+DupPattern,is_dup_event_pattern_test,"extra_rows=24, flagged_rows=48","24 groups share (split, BeneID, Provider, Start, End, Reimb); extra_rows=SUM(cnt-1), flagged_rows=all rows with cnt>1"
+TargetImbalance,train_historic_audit_flag_1_providers,506 (9.35%),"Mapped from PotentialFraud ('Yes'->1, 'No'->0); historical audit signal only"
+TargetImbalance,train_flag_1_reimb_share,53.13%,38.12% of Train claims (monetary units)
+TargetImbalance,train_volume_bin_1_to_10_flag_1_rate,1.11%,Exact recalculation from counts: 16/1435 = 1.114983% (rounded 2dp)
+TargetImbalance,train_volume_bin_gt_1000_flag_1_rate,82.50%,66/80 high-volume providers carry historic_audit_flag=1 (motivates M14 fairness audit)

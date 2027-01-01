@@ -1,0 +1,78 @@
+table fact_state_service_summary
+	lineageTag: bf7008c1-2265-4767-9a36-4b890ea471bc
+
+	column dataset_split
+		dataType: string
+		lineageTag: 954e346a-7702-48b3-94ab-4be181f934a7
+		summarizeBy: none
+		sourceColumn: dataset_split
+
+		annotation SummarizationSetBy = Automatic
+
+	column primary_state_code
+		dataType: string
+		lineageTag: 43c57088-7e06-4191-bd35-74a1c902b6a9
+		summarizeBy: none
+		sourceColumn: primary_state_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column claim_type
+		dataType: string
+		lineageTag: fde42cb4-2adb-4104-a6bf-bbf22a102537
+		summarizeBy: none
+		sourceColumn: claim_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_claims
+		dataType: int64
+		formatString: 0
+		lineageTag: ee10e324-6b86-4c96-ac00-aae4df325595
+		summarizeBy: sum
+		sourceColumn: n_claims
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_reimb
+		dataType: double
+		lineageTag: 303e8ec6-795a-4249-9ed7-88b1571dafe8
+		summarizeBy: sum
+		sourceColumn: total_reimb
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column n_unique_bene
+		dataType: int64
+		formatString: 0
+		lineageTag: 62affe7a-5096-4d0a-830d-38149180a76e
+		summarizeBy: sum
+		sourceColumn: n_unique_bene
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_providers
+		dataType: int64
+		formatString: 0
+		lineageTag: 05f01f70-d1b7-42cc-a562-155d5a843f64
+		summarizeBy: sum
+		sourceColumn: n_providers
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_state_service_summary = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(pGoldPath, "\") & "\fact_state_service_summary.csv"),[Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"dataset_split", type text}, {"primary_state_code", type text}, {"claim_type", type text}, {"n_claims", Int64.Type}, {"total_reimb", type number}, {"n_unique_bene", Int64.Type}, {"n_providers", Int64.Type}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

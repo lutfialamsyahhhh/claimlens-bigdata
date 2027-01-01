@@ -1,0 +1,122 @@
+table fact_threshold_curve
+	lineageTag: 3bcf76a1-0716-4525-ade5-c0c42ca7706e
+
+	column threshold
+		dataType: double
+		lineageTag: 67be1ab3-3f20-4bc1-aef6-15bd04925c8d
+		summarizeBy: sum
+		sourceColumn: threshold
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column precision
+		dataType: double
+		lineageTag: 7558c6fa-13e8-4723-8b82-4bcddc64837b
+		summarizeBy: sum
+		sourceColumn: precision
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column recall
+		dataType: double
+		lineageTag: 5f4f9e21-8f9a-4902-b943-14bc4e51e9f1
+		summarizeBy: sum
+		sourceColumn: recall
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column f1
+		dataType: double
+		lineageTag: 2ca07de2-b1e2-427f-927d-3104574e2651
+		summarizeBy: sum
+		sourceColumn: f1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column tp
+		dataType: int64
+		formatString: 0
+		lineageTag: 255a9884-20d2-4a95-8acc-3f058f53b2b3
+		summarizeBy: sum
+		sourceColumn: tp
+
+		annotation SummarizationSetBy = Automatic
+
+	column fp
+		dataType: int64
+		formatString: 0
+		lineageTag: e739742d-6c3e-443d-9719-9e5b104e9e2c
+		summarizeBy: sum
+		sourceColumn: fp
+
+		annotation SummarizationSetBy = Automatic
+
+	column tn
+		dataType: int64
+		formatString: 0
+		lineageTag: 7dd0fdfd-0d7c-49b7-8d71-5e6da1c912b2
+		summarizeBy: sum
+		sourceColumn: tn
+
+		annotation SummarizationSetBy = Automatic
+
+	column fn
+		dataType: int64
+		formatString: 0
+		lineageTag: 08f0ad83-d990-4c7f-87c2-b2dbefbf4732
+		summarizeBy: sum
+		sourceColumn: fn
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_flagged
+		dataType: int64
+		formatString: 0
+		lineageTag: b6dc412f-9896-42ce-9a8a-c053695c22d7
+		summarizeBy: sum
+		sourceColumn: n_flagged
+
+		annotation SummarizationSetBy = Automatic
+
+	column pct_flagged
+		dataType: double
+		lineageTag: 47b52e24-e55b-4c36-bb29-1df85c3eabf2
+		summarizeBy: sum
+		sourceColumn: pct_flagged
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pct_val_reimb_flagged
+		dataType: double
+		lineageTag: 67fe536a-6a46-41e1-890c-767b370eb2d2
+		summarizeBy: sum
+		sourceColumn: pct_val_reimb_flagged
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_threshold_curve = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(pGoldPath, "\") & "\fact_threshold_curve.csv"),[Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"threshold", type number}, {"precision", type number}, {"recall", type number}, {"f1", type number}, {"tp", Int64.Type}, {"fp", Int64.Type}, {"tn", Int64.Type}, {"fn", Int64.Type}, {"n_flagged", Int64.Type}, {"pct_flagged", type number}, {"pct_val_reimb_flagged", type number}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

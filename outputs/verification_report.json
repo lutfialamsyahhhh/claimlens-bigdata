@@ -1,0 +1,322 @@
+{
+  "project": "ClaimLens",
+  "stage": "Stage 5 - Automated Verification",
+  "timestamp": "2027-01-01T19:57:34",
+  "project_root": "D:\\My Coding\\tubes\\claimlens-bigdata",
+  "overall_status": "PASS",
+  "summary": {
+    "total_checks": 48,
+    "pass": 45,
+    "warn": 3,
+    "fail": 0
+  },
+  "storage_snapshot": {
+    "raw_bytes": 123664082,
+    "raw_mib": 117.9353,
+    "silver_bytes": 32347236,
+    "silver_mib": 30.8487,
+    "gold_csv_bytes": 3189991,
+    "gold_csv_mib": 3.0422,
+    "bronze_to_silver_savings_pct": 73.84
+  },
+  "bronze_sha256": {
+    "Train-1542865627584.csv": "09315a0e0c262ddfb91df15df76b196a80de2ff1001fad46b362b562df2e7e43",
+    "Test-1542969243754.csv": "c85d53b930403c0f2da500a6e5e461546678ca1bc1e58072c25cb1505ddd584d",
+    "Train_Beneficiarydata-1542865627584.csv": "1fb7fb14efeaae04b970bfeb3176cdf938c755748217377109081d6dae01ecfd",
+    "Test_Beneficiarydata-1542969243754.csv": "d2041dc6d1092db935b9b58a508199d0e3811566686997d12d457a225fba9995",
+    "Train_Inpatientdata-1542865627584.csv": "395bc2d01a102bf44a26ba4b36c63e7086943eaf2d5d1489c776bf47d1613ac0",
+    "Test_Inpatientdata-1542969243754.csv": "cd231bf571eec6c22d974d28400870c38c244c42f5c7f9e43ff2bb8727b8a4d9",
+    "Train_Outpatientdata-1542865627584.csv": "f532ed7e25f50d6abf3ba89ceeb2a23e2a352792f90d086b13999a561fd23889",
+    "Test_Outpatientdata-1542969243754.csv": "74524e2a587f5fe372c1aad6675d3e66c04c9e95c159e05df0a4204c6840d2ed"
+  },
+  "checks": [
+    {
+      "section": "Bronze",
+      "check": "Raw CSV file count",
+      "status": "PASS",
+      "detail": "Exact 8 immutable CSV files present (117.94 MiB)"
+    },
+    {
+      "section": "Bronze",
+      "check": "Raw CSV total rows",
+      "status": "PASS",
+      "detail": "902,890 rows across 8 readable CSVs"
+    },
+    {
+      "section": "Bronze",
+      "check": "Raw CSV disk size",
+      "status": "PASS",
+      "detail": "117.9353 MiB (123,664,082 bytes)"
+    },
+    {
+      "section": "Bronze",
+      "check": "SHA-256 baseline captured",
+      "status": "PASS",
+      "detail": "Recorded 8 SHA-256 baselines in verification_report.json (first run)"
+    },
+    {
+      "section": "Silver",
+      "check": "Parquet datasets exist",
+      "status": "PASS",
+      "detail": "3 Silver Parquet directories non-empty (30.8487 MiB)"
+    },
+    {
+      "section": "Silver",
+      "check": "Bronze->Silver compression",
+      "status": "PASS",
+      "detail": "73.84% saved (117.94 -> 30.85 MiB)"
+    },
+    {
+      "section": "Silver",
+      "check": "DiagnosisGroupCode dtype",
+      "status": "PASS",
+      "detail": "Preserved as string"
+    },
+    {
+      "section": "Silver",
+      "check": "ClmProcedureCode_6 dropped",
+      "status": "PASS",
+      "detail": "Absent from claims_enriched.parquet schema"
+    },
+    {
+      "section": "Gold",
+      "check": "dim_provider.csv",
+      "status": "PASS",
+      "detail": "6,763 rows x 40 cols (2,465,263 B), UTF-8 dot-decimal, 0 Inf"
+    },
+    {
+      "section": "Gold",
+      "check": "fact_provider_scores.csv",
+      "status": "PASS",
+      "detail": "6,763 rows x 11 cols (696,004 B), UTF-8 dot-decimal, 0 Inf"
+    },
+    {
+      "section": "Gold",
+      "check": "fact_state_service_summary.csv",
+      "status": "PASS",
+      "detail": "204 rows x 7 cols (6,889 B), UTF-8 dot-decimal, 0 Inf"
+    },
+    {
+      "section": "Gold",
+      "check": "fact_monthly_trends.csv",
+      "status": "PASS",
+      "detail": "54 rows x 6 cols (2,276 B), UTF-8 dot-decimal, 0 Inf"
+    },
+    {
+      "section": "Gold",
+      "check": "fact_model_comparison.csv",
+      "status": "PASS",
+      "detail": "7 rows x 18 cols (1,018 B), UTF-8 dot-decimal, 0 Inf"
+    },
+    {
+      "section": "Gold",
+      "check": "fact_threshold_curve.csv",
+      "status": "PASS",
+      "detail": "17 rows x 11 cols (1,086 B), UTF-8 dot-decimal, 0 Inf"
+    },
+    {
+      "section": "Gold",
+      "check": "fact_confusion_matrix.csv",
+      "status": "PASS",
+      "detail": "4 rows x 11 cols (393 B), UTF-8 dot-decimal, 0 Inf"
+    },
+    {
+      "section": "Gold",
+      "check": "fact_feature_importance.csv",
+      "status": "PASS",
+      "detail": "89 rows x 7 cols (8,140 B), UTF-8 dot-decimal, 0 Inf"
+    },
+    {
+      "section": "Gold",
+      "check": "fact_fairness_audit.csv",
+      "status": "PASS",
+      "detail": "32 rows x 17 cols (3,585 B), UTF-8 dot-decimal, 0 Inf"
+    },
+    {
+      "section": "Gold",
+      "check": "fact_veracity_summary.csv",
+      "status": "PASS",
+      "detail": "30 rows x 4 cols (3,672 B), UTF-8 dot-decimal, 0 Inf"
+    },
+    {
+      "section": "Gold",
+      "check": "fact_pipeline_metrics.csv",
+      "status": "PASS",
+      "detail": "17 rows x 5 cols (1,665 B), UTF-8 dot-decimal, 0 Inf"
+    },
+    {
+      "section": "Gold",
+      "check": "fact_provider_scores splits & nulls",
+      "status": "PASS",
+      "detail": "origins={'train_fit_reference': 4327, 'test_batch_unlabeled': 1353, 'train_val_holdout': 1083}; historic_audit_flag null=1,353 (test only)"
+    },
+    {
+      "section": "Gold",
+      "check": "fact_monthly_trends date range",
+      "status": "PASS",
+      "detail": "2008-11-01 to 2009-12-01 (14 unique months)"
+    },
+    {
+      "section": "Gold",
+      "check": "No Race / BeneID in ML features",
+      "status": "PASS",
+      "detail": "Absent from dim_provider.csv and fact_feature_importance.csv"
+    },
+    {
+      "section": "Gold",
+      "check": "fact_fairness_audit expected nulls",
+      "status": "PASS",
+      "detail": "3 precision nulls exclusively on volume_bin='1-10' (n_flagged=0)"
+    },
+    {
+      "section": "Reconcile",
+      "check": "Total claims, MU & IP share",
+      "status": "PASS",
+      "detail": "claims=693,603, total_reimb=689,404,380.00 MU, IP_share=73.22%"
+    },
+    {
+      "section": "Reconcile",
+      "check": "Test batch tiers, coverage & top-1",
+      "status": "PASS",
+      "detail": "tiers={'Low': 1096, 'Medium': 136, 'High': 121}, test_claims=135,392, high_claims=51,042, high_MU=80,390,290 (60.51%), top1=PRV53866 (0.9775, 859 claims)"
+    },
+    {
+      "section": "Reconcile",
+      "check": "PySpark_RF_Full AUC metrics",
+      "status": "PASS",
+      "detail": "PR-AUC=0.6710, ROC-AUC=0.9406"
+    },
+    {
+      "section": "Reconcile",
+      "check": "Confusion matrix algebra",
+      "status": "PASS",
+      "detail": "All 4 rows sum to 1,083 and precision/recall/F1/accuracy reconcile within 1e-3"
+    },
+    {
+      "section": "Reconcile",
+      "check": "Expected CM cells & FP reduction",
+      "status": "PASS",
+      "detail": "RF_Full t_op=0.70 F1=0.6439, FP 80->37 (53.75% reduction)"
+    },
+    {
+      "section": "Reconcile",
+      "check": "Veracity invariant assertions",
+      "status": "PASS",
+      "detail": "All 6 veracity invariants match"
+    },
+    {
+      "section": "Reconcile",
+      "check": "Pipeline metrics compression",
+      "status": "PASS",
+      "detail": "CSV=73.84% vs disk=73.84% (raw=117.94 MiB, silver=30.85 MiB)"
+    },
+    {
+      "section": "PowerBI",
+      "check": "ClaimLens_Dashboard.pbix",
+      "status": "PASS",
+      "detail": "Exists (1,551,265 bytes)"
+    },
+    {
+      "section": "PowerBI",
+      "check": "ClaimLens_Theme.json",
+      "status": "PASS",
+      "detail": "Valid JSON (2,168 bytes)"
+    },
+    {
+      "section": "PowerBI",
+      "check": "ClaimLens_Dashboard.pbip",
+      "status": "PASS",
+      "detail": "Exists (191 bytes)"
+    },
+    {
+      "section": "PowerBI",
+      "check": "Timestamp sync (.pbix vs .pbip)",
+      "status": "PASS",
+      "detail": ".pbix (2027-01-01 19:53:52) >= .pbip (2027-01-01 19:39:55)"
+    },
+    {
+      "section": "Screenshots",
+      "check": "pbi_power_query.png",
+      "status": "PASS",
+      "detail": "Valid PNG (1919x1079 px, 226,517 B)"
+    },
+    {
+      "section": "Screenshots",
+      "check": "pbi_model_view.png",
+      "status": "WARN",
+      "detail": "Valid PNG (1915x402 px, 90,137 B) — wide crop with height < 500 px"
+    },
+    {
+      "section": "Screenshots",
+      "check": "pbi_page1_overview.png",
+      "status": "PASS",
+      "detail": "Valid PNG (1919x1079 px, 192,882 B)"
+    },
+    {
+      "section": "Screenshots",
+      "check": "pbi_page2_queue.png",
+      "status": "PASS",
+      "detail": "Valid PNG (1919x1079 px, 275,203 B)"
+    },
+    {
+      "section": "Screenshots",
+      "check": "pbi_page3_eval_fairness.png",
+      "status": "PASS",
+      "detail": "Valid PNG (1919x1079 px, 245,967 B)"
+    },
+    {
+      "section": "Diagrams",
+      "check": "claimlens_architecture.drawio",
+      "status": "PASS",
+      "detail": "Valid XML, 61 mxCells, 9 edges, 0 broken refs, 0 dup IDs"
+    },
+    {
+      "section": "Diagrams",
+      "check": "claimlens_star_schema.drawio",
+      "status": "PASS",
+      "detail": "Valid XML, 36 mxCells, 9 edges, 0 broken refs, 0 dup IDs"
+    },
+    {
+      "section": "PBIP_Sync",
+      "check": "Report JSON files valid UTF-8",
+      "status": "PASS",
+      "detail": "54 JSON files parsed"
+    },
+    {
+      "section": "PBIP_Sync",
+      "check": "Page 2 test_batch_unlabeled filter",
+      "status": "PASS",
+      "detail": "Active page-level filter verified"
+    },
+    {
+      "section": "PBIP_Sync",
+      "check": "_Measures count == 34",
+      "status": "PASS",
+      "detail": "Found 34 measures in _Measures.tmdl"
+    },
+    {
+      "section": "PBIP_Sync",
+      "check": "4 sortByColumn bindings",
+      "status": "PASS",
+      "detail": "volume_bin->volume_bin_sort(PQ), service_type->service_type_sort(PQ), audit_priority_tier->tier_sort(PQ), group_value->group_value_sort(PQ)"
+    },
+    {
+      "section": "Hygiene",
+      "check": "Unused Table.tmdl present",
+      "status": "WARN",
+      "detail": "Empty leftover calculated table exists in SemanticModel (left untouched for user decision)"
+    },
+    {
+      "section": "Hygiene",
+      "check": "_backup_report_initial/ present",
+      "status": "WARN",
+      "detail": "Initial PBIR backup folder still exists in dashboard/pbip_test/ (gitignored, left untouched for user decision)"
+    },
+    {
+      "section": "Ethics_M14",
+      "check": "Neutral terminology scan",
+      "status": "PASS",
+      "detail": "0 violations across 57 files + 2 Gold CSVs (4 authorized 'Not Proven Fraud' disclaimer hits)"
+    }
+  ]
+}

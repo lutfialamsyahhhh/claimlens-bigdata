@@ -1,0 +1,100 @@
+createOrReplace
+
+    ref table _Measures
+
+        measure 'Total Providers' = COUNTROWS(dim_provider)
+            formatString: #,##0
+
+        measure 'Scored Test Providers' = CALCULATE(COUNTROWS(fact_provider_scores), fact_provider_scores[score_origin] = "test_batch_unlabeled")
+            formatString: #,##0
+
+        measure 'High Priority Providers' = CALCULATE(COUNTROWS(fact_provider_scores), fact_provider_scores[audit_priority_tier] = "High")
+            formatString: #,##0
+
+        measure 'Medium Priority Providers' = CALCULATE(COUNTROWS(fact_provider_scores), fact_provider_scores[audit_priority_tier] = "Medium")
+            formatString: #,##0
+
+        measure 'Low Priority Providers' = CALCULATE(COUNTROWS(fact_provider_scores), fact_provider_scores[audit_priority_tier] = "Low")
+            formatString: #,##0
+
+        measure '% High Priority' = DIVIDE([High Priority Providers], COUNTROWS(fact_provider_scores), 0)
+            formatString: 0.00%
+
+        measure 'Total Claims' = SUM(fact_state_service_summary[n_claims])
+            formatString: #,##0
+
+        measure 'Total Reimbursement (MU)' = SUM(fact_state_service_summary[total_reimb])
+            formatString: #,##0
+
+        measure 'IP Reimbursement Share %' = DIVIDE(CALCULATE(SUM(fact_state_service_summary[total_reimb]), dim_claim_type[claim_type] = "IP"), [Total Reimbursement (MU)], 0)
+            formatString: 0.00%
+
+        measure 'OP Reimbursement Share %' = DIVIDE(CALCULATE(SUM(fact_state_service_summary[total_reimb]), dim_claim_type[claim_type] = "OP"), [Total Reimbursement (MU)], 0)
+            formatString: 0.00%
+
+        measure 'IP Claims Share %' = DIVIDE(CALCULATE(SUM(fact_state_service_summary[n_claims]), dim_claim_type[claim_type] = "IP"), [Total Claims], 0)
+            formatString: 0.00%
+
+        measure 'Avg Priority Score' = AVERAGE(fact_provider_scores[audit_priority_score])
+            formatString: 0.0000
+
+        measure 'Avg Ratio-Only Score' = AVERAGE(fact_provider_scores[ratio_only_score])
+            formatString: 0.0000
+
+        measure 'Providers Shown (Queue)' = COUNTROWS(fact_provider_scores)
+            formatString: #,##0
+
+        measure 'Claims Covered (Queue)' = CALCULATE(SUM(dim_provider[n_claims]), CROSSFILTER(dim_provider[Provider], fact_provider_scores[Provider], Both))
+            formatString: #,##0
+
+        measure 'Reimb Covered (Queue MU)' = CALCULATE(SUM(dim_provider[total_reimb]), CROSSFILTER(dim_provider[Provider], fact_provider_scores[Provider], Both))
+            formatString: #,##0
+
+        measure 'Claims in High-Priority Providers' = CALCULATE(SUM(dim_provider[n_claims]), CROSSFILTER(dim_provider[Provider], fact_provider_scores[Provider], Both), fact_provider_scores[audit_priority_tier] = "High")
+            formatString: #,##0
+
+        measure 'Reimbursement in High-Priority Providers' = CALCULATE(SUM(dim_provider[total_reimb]), CROSSFILTER(dim_provider[Provider], fact_provider_scores[Provider], Both), fact_provider_scores[audit_priority_tier] = "High")
+            formatString: #,##0
+
+        measure '% Reimbursement in High-Priority' = DIVIDE([Reimbursement in High-Priority Providers], [Reimb Covered (Queue MU)], 0)
+            formatString: 0.00%
+
+        measure 'Val20 Flagged Reimb Share Note' = "Holdout val20 (PySpark_RF_Full, t_op=0.70): flagged providers cover 60.58% of val20 reimbursement (71.29% at t=0.50)."
+
+        measure 'Best Model PR-AUC' = CALCULATE(MAX(fact_model_comparison[pr_auc]), fact_model_comparison[model_name] = "PySpark_RF_Full")
+            formatString: 0.0000
+
+        measure 'Best Model ROC-AUC' = CALCULATE(MAX(fact_model_comparison[roc_auc]), fact_model_comparison[model_name] = "PySpark_RF_Full")
+            formatString: 0.0000
+
+        measure 'Best Model F1 (t=0.70)' = CALCULATE(MAX(fact_confusion_matrix[f1]), fact_confusion_matrix[model_name] = "PySpark_RF_Full", fact_confusion_matrix[threshold_label] = "operational_f1")
+            formatString: 0.0000
+
+        measure 'Best Model Precision (t=0.70)' = CALCULATE(MAX(fact_confusion_matrix[precision]), fact_confusion_matrix[model_name] = "PySpark_RF_Full", fact_confusion_matrix[threshold_label] = "operational_f1")
+            formatString: 0.0000
+
+        measure 'Best Model Recall (t=0.70)' = CALCULATE(MAX(fact_confusion_matrix[recall]), fact_confusion_matrix[model_name] = "PySpark_RF_Full", fact_confusion_matrix[threshold_label] = "operational_f1")
+            formatString: 0.0000
+
+        measure 'FP Reduction vs t=0.50 %' = VAR _fp050 = CALCULATE(SUM(fact_confusion_matrix[fp]), fact_confusion_matrix[model_name] = "PySpark_RF_Full", fact_confusion_matrix[threshold_label] = "fixed_0.50") VAR _fptop = CALCULATE(SUM(fact_confusion_matrix[fp]), fact_confusion_matrix[model_name] = "PySpark_RF_Full", fact_confusion_matrix[threshold_label] = "operational_f1") RETURN DIVIDE(_fp050 - _fptop, _fp050, 0)
+            formatString: 0.00%
+
+        measure 'Raw CSV MiB' = CALCULATE(MAX(fact_pipeline_metrics[value]), fact_pipeline_metrics[metric_name] = "raw_csv_8_files")
+            formatString: #,##0.00
+
+        measure 'Silver Parquet MiB' = CALCULATE(MAX(fact_pipeline_metrics[value]), fact_pipeline_metrics[metric_name] = "silver_parquet_snappy")
+            formatString: #,##0.00
+
+        measure 'Gold CSV MiB' = CALCULATE(MAX(fact_pipeline_metrics[value]), fact_pipeline_metrics[metric_name] = "gold_powerbi_csv_11_files")
+            formatString: #,##0.00
+
+        measure 'CSV to Parquet Savings %' = DIVIDE([Raw CSV MiB] - [Silver Parquet MiB], [Raw CSV MiB], 0)
+            formatString: 0.00%
+
+        measure 'Banner Disclaimer Text' = "Audit Priority Signal Only — Requires Human Auditor Review (Not Proven Fraud)"
+
+        measure 'Fairness Denom Note' = "Small-sample caution: volume_bin '>1000' in val20 has only n_providers=16 (n_actual_pos=12, n_actual_neg=4); 1 false positive = 25.00% FPR."
+
+        measure 'Currency Unit Note' = "Amounts shown in dataset monetary units (no currency code specified in source CSVs)."
+
+        measure 'Tier Color Hex' = SWITCH(SELECTEDVALUE(fact_provider_scores[audit_priority_tier]), "High", "#D97706", "Medium", "#F59E0B", "Low", "#94A3B8", "#CBD5E1")

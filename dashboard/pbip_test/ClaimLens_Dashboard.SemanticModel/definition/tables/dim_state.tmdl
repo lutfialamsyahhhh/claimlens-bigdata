@@ -1,0 +1,24 @@
+table dim_state
+	lineageTag: 36282b99-489c-4267-b875-30064e9bc4d0
+
+	column primary_state_code
+		lineageTag: 78fa7c6d-118b-49e1-8263-9a1af43995b0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [primary_state_code]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_state = calculated
+		mode: import
+		source =
+				
+				DISTINCT(
+				    UNION(
+				        SELECTCOLUMNS(dim_provider, "primary_state_code", dim_provider[primary_state_code]),
+				        SELECTCOLUMNS(fact_state_service_summary, "primary_state_code", fact_state_service_summary[primary_state_code])
+				    )
+				)
+
+	annotation PBI_Id = 1442230dbe6f467b916010621b3366b0
+

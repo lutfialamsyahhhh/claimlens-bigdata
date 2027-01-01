@@ -1,0 +1,5 @@
+model_name,threshold_label,threshold_value,tp,fp,tn,fn,accuracy,precision,recall,f1
+PySpark_RF_Full,fixed_0.50,0.5,78,80,901,24,0.904,0.4937,0.7647,0.6
+PySpark_RF_Full,operational_f1,0.7,66,37,944,36,0.9326,0.6408,0.6471,0.6439
+PySpark_RF_RatioOnly,fixed_0.50,0.5,77,104,877,25,0.8809,0.4254,0.7549,0.5442
+PySpark_RF_RatioOnly,operational_f1,0.65,68,46,935,34,0.9261,0.5965,0.6667,0.6296

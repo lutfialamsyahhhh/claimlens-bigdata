@@ -1,0 +1,59 @@
+table fact_pipeline_metrics
+	lineageTag: fd35ebcc-4661-4549-a869-50b4772068d1
+
+	column category
+		dataType: string
+		lineageTag: 99d57eed-c959-44b2-bb96-ee27d87df6bd
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column metric_name
+		dataType: string
+		lineageTag: dac59315-27dc-421c-8151-3397e08ae543
+		summarizeBy: none
+		sourceColumn: metric_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit
+		dataType: string
+		lineageTag: f0984ef5-10ce-4432-acdf-88e2f22f1910
+		summarizeBy: none
+		sourceColumn: unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column value
+		dataType: double
+		lineageTag: f0e5bd2a-56a5-4265-b799-9f4f90230914
+		summarizeBy: sum
+		sourceColumn: value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column stage_note
+		dataType: string
+		lineageTag: a3d9f920-ab7e-44de-aaba-bf0efa9b7a3d
+		summarizeBy: none
+		sourceColumn: stage_note
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_pipeline_metrics = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(pGoldPath, "\") & "\fact_pipeline_metrics.csv"),[Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"category", type text}, {"metric_name", type text}, {"unit", type text}, {"value", type number}, {"stage_note", type text}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,77 @@
+table fact_monthly_trends
+	lineageTag: b5775e61-7855-4899-a211-41bf1afb6306
+
+	column claim_year_month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ac9a982c-6403-4178-bf95-eed7a258e5c9
+		summarizeBy: none
+		sourceColumn: claim_year_month
+
+		variation Variation
+			isDefault
+			relationship: 756b8cc3-3d61-49a0-84f3-e813e23ce021
+			defaultHierarchy: LocalDateTable_d7e0877d-92d3-470b-97b5-9e5e7caf08ce.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column dataset_split
+		dataType: string
+		lineageTag: 84346dcf-3d6f-4662-924f-463d3188b135
+		summarizeBy: none
+		sourceColumn: dataset_split
+
+		annotation SummarizationSetBy = Automatic
+
+	column claim_type
+		dataType: string
+		lineageTag: 5508d75e-96d5-41dc-8aa4-04b7b127f382
+		summarizeBy: none
+		sourceColumn: claim_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_claims
+		dataType: int64
+		formatString: 0
+		lineageTag: b699ac48-c82a-4f11-8ade-1e8742490fcf
+		summarizeBy: sum
+		sourceColumn: n_claims
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_reimb
+		dataType: double
+		lineageTag: 7e14e1ce-0c14-49ac-a54e-da23cb938fbf
+		summarizeBy: sum
+		sourceColumn: total_reimb
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column n_unique_bene
+		dataType: int64
+		formatString: 0
+		lineageTag: b4e36cd0-a873-42f1-b254-9b7a2ef364a0
+		summarizeBy: sum
+		sourceColumn: n_unique_bene
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_monthly_trends = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(pGoldPath, "\") & "\fact_monthly_trends.csv"),[Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"claim_year_month", type date}, {"dataset_split", type text}, {"claim_type", type text}, {"n_claims", Int64.Type}, {"total_reimb", type number}, {"n_unique_bene", Int64.Type}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

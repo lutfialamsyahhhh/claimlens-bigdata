@@ -1,0 +1,8 @@
+EVALUATE
+ROW(
+    "Total Providers", [Total Providers],
+    "Total Claims", [Total Claims],
+    "Total Reimb (MU)", [Total Reimbursement (MU)],
+    "IP Share %", [IP Reimbursement Share %],
+    "CSV to Parquet Savings %", [CSV to Parquet Savings %]
+)

@@ -1,0 +1,156 @@
+table _Measures
+	lineageTag: 40c118c1-e840-44fb-8e8e-607d10fb763e
+
+	measure 'Total Providers' = COUNTROWS(dim_provider)
+		formatString: #,##0
+		lineageTag: 35afaa5c-c9dc-46f3-86ae-4a5e38c737b0
+
+	measure 'Scored Test Providers' = CALCULATE(COUNTROWS(fact_provider_scores), fact_provider_scores[score_origin] = "test_batch_unlabeled")
+		formatString: #,##0
+		lineageTag: f3674521-c3d3-447e-bf78-5868f7563d2d
+
+	measure 'High Priority Providers' = CALCULATE(COUNTROWS(fact_provider_scores), fact_provider_scores[audit_priority_tier] = "High")
+		formatString: #,##0
+		lineageTag: 8c9818e4-6a3b-4cab-9403-73ab3e93f6af
+
+	measure 'Medium Priority Providers' = CALCULATE(COUNTROWS(fact_provider_scores), fact_provider_scores[audit_priority_tier] = "Medium")
+		formatString: #,##0
+		lineageTag: 291fddc1-1c3a-47b1-b4e2-caec109ca923
+
+	measure 'Low Priority Providers' = CALCULATE(COUNTROWS(fact_provider_scores), fact_provider_scores[audit_priority_tier] = "Low")
+		formatString: #,##0
+		lineageTag: d84739b8-1da0-4204-b7ec-4ba489b60b52
+
+	measure '% High Priority' = DIVIDE([High Priority Providers], COUNTROWS(fact_provider_scores), 0)
+		formatString: 0.00%
+		lineageTag: 3210ff7b-70bb-4756-803d-353f8ec62ba8
+
+	measure 'Total Claims' = SUM(fact_state_service_summary[n_claims])
+		formatString: #,##0
+		lineageTag: 1638896d-d354-4268-ba3a-94df5b709f86
+
+	measure 'Total Reimbursement (MU)' = SUM(fact_state_service_summary[total_reimb])
+		formatString: #,##0
+		lineageTag: dbbee76a-ba9f-4e98-9f64-aaf62d7ffb41
+
+	measure 'IP Reimbursement Share %' = DIVIDE(CALCULATE(SUM(fact_state_service_summary[total_reimb]), dim_claim_type[claim_type] = "IP"), [Total Reimbursement (MU)], 0)
+		formatString: 0.00%
+		lineageTag: 47f218ed-fe64-44ae-9a58-d7caee3e69db
+
+	measure 'OP Reimbursement Share %' = DIVIDE(CALCULATE(SUM(fact_state_service_summary[total_reimb]), dim_claim_type[claim_type] = "OP"), [Total Reimbursement (MU)], 0)
+		formatString: 0.00%
+		lineageTag: 3f9e1cc4-294e-4b43-abeb-e86e8259be68
+
+	measure 'IP Claims Share %' = DIVIDE(CALCULATE(SUM(fact_state_service_summary[n_claims]), dim_claim_type[claim_type] = "IP"), [Total Claims], 0)
+		formatString: 0.00%
+		lineageTag: 37c95de2-a347-4456-8af9-8639dd252298
+
+	measure 'Avg Priority Score' = AVERAGE(fact_provider_scores[audit_priority_score])
+		formatString: 0.0000
+		lineageTag: e5895dc3-aaed-493c-be29-ff7c2a502473
+
+	measure 'Avg Ratio-Only Score' = AVERAGE(fact_provider_scores[ratio_only_score])
+		formatString: 0.0000
+		lineageTag: 0aa4d110-38b1-482f-b386-874afb2592fa
+
+	measure 'Providers Shown (Queue)' = COUNTROWS(fact_provider_scores)
+		formatString: #,##0
+		lineageTag: 18eb853c-a345-4676-b03e-af85efb4ce67
+
+	measure 'Claims Covered (Queue)' = CALCULATE(SUM(dim_provider[n_claims]), CROSSFILTER(dim_provider[Provider], fact_provider_scores[Provider], Both))
+		formatString: #,##0
+		lineageTag: 416ade0a-994d-442c-96dd-7e0544ce301c
+
+	measure 'Reimb Covered (Queue MU)' = CALCULATE(SUM(dim_provider[total_reimb]), CROSSFILTER(dim_provider[Provider], fact_provider_scores[Provider], Both))
+		formatString: #,##0
+		lineageTag: 639eae89-270c-4efc-abbd-e738884d7560
+
+	measure 'Claims in High-Priority Providers' = CALCULATE(SUM(dim_provider[n_claims]), CROSSFILTER(dim_provider[Provider], fact_provider_scores[Provider], Both), fact_provider_scores[audit_priority_tier] = "High")
+		formatString: #,##0
+		lineageTag: e60c34c0-e5e5-4fd3-ad90-f7e3812eca29
+
+	measure 'Reimbursement in High-Priority Providers' = CALCULATE(SUM(dim_provider[total_reimb]), CROSSFILTER(dim_provider[Provider], fact_provider_scores[Provider], Both), fact_provider_scores[audit_priority_tier] = "High")
+		formatString: #,##0
+		lineageTag: 684ad810-6220-40f9-868e-b2da14fca07d
+
+	measure '% Reimbursement in High-Priority' = DIVIDE([Reimbursement in High-Priority Providers], [Reimb Covered (Queue MU)], 0)
+		formatString: 0.00%
+		lineageTag: 75d86432-348b-4a8b-a84c-3b6afc7c4e12
+
+	measure 'Val20 Flagged Reimb Share Note' = "Holdout val20 (PySpark_RF_Full, t_op=0.70): flagged providers cover 60.58% of val20 reimbursement (71.29% at t=0.50)."
+		lineageTag: a3b8693c-0b83-4f10-8a6b-0eb22767d69f
+
+	measure 'Best Model PR-AUC' = CALCULATE(MAX(fact_model_comparison[pr_auc]), fact_model_comparison[model_name] = "PySpark_RF_Full")
+		formatString: 0.0000
+		lineageTag: a805402e-4034-42e3-a9ba-9064f160d998
+
+	measure 'Best Model ROC-AUC' = CALCULATE(MAX(fact_model_comparison[roc_auc]), fact_model_comparison[model_name] = "PySpark_RF_Full")
+		formatString: 0.0000
+		lineageTag: 628a925c-e4c7-4be6-abf6-46a1815d5ad7
+
+	measure 'Best Model F1 (t=0.70)' = CALCULATE(MAX(fact_confusion_matrix[f1]), fact_confusion_matrix[model_name] = "PySpark_RF_Full", fact_confusion_matrix[threshold_label] = "operational_f1")
+		formatString: 0.0000
+		lineageTag: 5a72cdb0-58a9-437a-9eb5-e0e2a5e0aa6e
+
+	measure 'Best Model Precision (t=0.70)' = CALCULATE(MAX(fact_confusion_matrix[precision]), fact_confusion_matrix[model_name] = "PySpark_RF_Full", fact_confusion_matrix[threshold_label] = "operational_f1")
+		formatString: 0.0000
+		lineageTag: 6229af48-529a-4ccf-9192-5586a8ff57bc
+
+	measure 'Best Model Recall (t=0.70)' = CALCULATE(MAX(fact_confusion_matrix[recall]), fact_confusion_matrix[model_name] = "PySpark_RF_Full", fact_confusion_matrix[threshold_label] = "operational_f1")
+		formatString: 0.0000
+		lineageTag: 23e9bf95-7ccf-4e8e-a01d-1456df66f547
+
+	measure 'FP Reduction vs t=0.50 %' = VAR _fp050 = CALCULATE(SUM(fact_confusion_matrix[fp]), fact_confusion_matrix[model_name] = "PySpark_RF_Full", fact_confusion_matrix[threshold_label] = "fixed_0.50") VAR _fptop = CALCULATE(SUM(fact_confusion_matrix[fp]), fact_confusion_matrix[model_name] = "PySpark_RF_Full", fact_confusion_matrix[threshold_label] = "operational_f1") RETURN DIVIDE(_fp050 - _fptop, _fp050, 0)
+		formatString: 0.00%
+		lineageTag: 9a452509-3ec4-4b2a-8999-15f5264039dc
+
+	measure 'Raw CSV MiB' = CALCULATE(MAX(fact_pipeline_metrics[value]), fact_pipeline_metrics[metric_name] = "raw_csv_8_files")
+		formatString: #,##0.00
+		lineageTag: ab5c148f-4549-488b-bd3a-225325cfab20
+
+	measure 'Silver Parquet MiB' = CALCULATE(MAX(fact_pipeline_metrics[value]), fact_pipeline_metrics[metric_name] = "silver_parquet_snappy")
+		formatString: #,##0.00
+		lineageTag: 5db7e17a-94d3-4ba8-ab55-52c74e8e5306
+
+	measure 'Gold CSV MiB' = CALCULATE(MAX(fact_pipeline_metrics[value]), fact_pipeline_metrics[metric_name] = "gold_powerbi_csv_11_files")
+		formatString: #,##0.00
+		lineageTag: e2d20a35-0e17-4299-824f-45deed4cfaf8
+
+	measure 'CSV to Parquet Savings %' = DIVIDE([Raw CSV MiB] - [Silver Parquet MiB], [Raw CSV MiB], 0)
+		formatString: 0.00%
+		lineageTag: 209afa67-26cc-4cf0-86ed-79235bf7a77f
+
+	measure 'Banner Disclaimer Text' = "Audit Priority Signal Only — Requires Human Auditor Review (Not Proven Fraud)"
+		lineageTag: 30fbb457-1432-4ec2-80f4-2a35ef762071
+
+	measure 'Fairness Denom Note' = "Small-sample caution: volume_bin '>1000' in val20 has only n_providers=16 (n_actual_pos=12, n_actual_neg=4); 1 false positive = 25.00% FPR."
+		lineageTag: 1f006c11-2e79-4d81-b5df-20667dd6449e
+
+	measure 'Currency Unit Note' = "Amounts shown in dataset monetary units (no currency code specified in source CSVs)."
+		lineageTag: fb8752df-dde8-4834-b96c-7bb237af209c
+
+	measure 'Tier Color Hex' = SWITCH(SELECTEDVALUE(fact_provider_scores[audit_priority_tier]), "High", "#D97706", "Medium", "#F59E0B", "Low", "#94A3B8", "#CBD5E1")
+		lineageTag: dcf2bdb7-d9bb-482f-b6c7-e4ae27532cf3
+
+	column Column1
+		dataType: string
+		isHidden
+		lineageTag: 5264997a-d473-4ac5-abf9-b8f46e14aecc
+		summarizeBy: none
+		sourceColumn: Column1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

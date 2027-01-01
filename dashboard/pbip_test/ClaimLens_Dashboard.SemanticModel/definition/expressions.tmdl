@@ -1,0 +1,7 @@
+expression pGoldPath = "D:\My Coding\tubes\claimlens-bigdata\data\gold_powerbi" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 530eecd8-1f88-44f2-a73b-6bbdecdcc55e
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
