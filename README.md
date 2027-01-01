@@ -215,13 +215,12 @@ py -3.11 -m venv .venv
 
 ```bibtex
 @software{alamsyah2027claimlens,
-  author       = {Alamsyah, Muhammad Lutfi},
+  author       = {Muhammad Lutfi Alamsyah},
   title        = {ClaimLens: Healthcare Claims Anomalies and Audit Prioritisation},
-  year         = {2027},
-  institution  = {Institut Teknologi Nasional (ITENAS) Bandung},
-  note         = {IFB-451 Big Data (2026/2027), Case Study CS8}
+  year         = {2026},
+  institution  = {Institut Teknologi Nasional Bandung},
 }
 ```
 
 - **Lisensi kode sumber:** [MIT License](LICENSE). Dataset asli *CMS / Kaggle de-identified Healthcare Provider Claims* tunduk pada ketentuan dan lisensi dari sumber masing-masing.
-- **Penulis:** Muhammad Lutfi Alamsyah — Program Studi Informatika, Institut Teknologi Nasional (ITENAS) Bandung.
+- **Penulis:** Muhammad Lutfi Alamsyah — Program Studi Informatika, Institut Teknologi Nasional Bandung.
